@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-06-01 03:59+0000\n"
+"POT-Creation-Date: 2026-08-20 13:25+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -189,19 +189,19 @@ msgstr ""
 msgid "Expected action: %1$s Received: %2$s"
 msgstr ""
 
-#: ../inc/functions.php:2769
+#: ../inc/functions.php:2778
 msgid "--- Select ---"
 msgstr ""
 
-#: ../inc/functions.php:2892, ../inc/views/backup/schedule-backup.php:41
+#: ../inc/functions.php:2901, ../inc/views/backup/schedule-backup.php:41
 msgid "Enable"
 msgstr ""
 
-#: ../inc/functions.php:2893
+#: ../inc/functions.php:2902
 msgid "Disable"
 msgstr ""
 
-#: ../inc/functions.php:3301
+#: ../inc/functions.php:3310
 msgid "Could not write tables to config file."
 msgstr ""
 
@@ -970,46 +970,46 @@ msgstr ""
 msgid "Contents listed. Total files: %1$s [ %2$s ]"
 msgstr ""
 
-#: ../inc/core/export/class-database.php:83, ../inc/core/export/class-database.php:102
+#: ../inc/core/export/class-database.php:88, ../inc/core/export/class-database.php:107
 msgid "Listing database tables."
 msgstr ""
 
 #. translators: table name
-#: ../inc/core/export/class-database.php:104
+#: ../inc/core/export/class-database.php:109
 msgid "Table listed: %s"
 msgstr ""
 
-#: ../inc/core/export/class-database.php:121
+#: ../inc/core/export/class-database.php:126
 msgid "Could not write tables to config file. Write error, aborting backup."
 msgstr ""
 
 #. translators: number of tables
-#: ../inc/core/export/class-database.php:136
+#: ../inc/core/export/class-database.php:141
 msgid "Total %s database tables listed."
 msgstr ""
 
-#: ../inc/core/export/class-database.php:162
+#: ../inc/core/export/class-database.php:167
 msgid "Exporting database"
 msgstr ""
 
 #. translators: number of tables
-#: ../inc/core/export/class-database.php:172
+#: ../inc/core/export/class-database.php:177
 msgid "Exporting database: %1$d%% completed [ %2$s out of %3$s ]"
 msgstr ""
 
-#: ../inc/core/export/class-database.php:221
+#: ../inc/core/export/class-database.php:231
 msgid "Database tables exported."
 msgstr ""
 
-#: ../inc/core/export/class-database.php:242
+#: ../inc/core/export/class-database.php:252
 msgid "Database ignored."
 msgstr ""
 
-#: ../inc/core/export/class-database.php:259
+#: ../inc/core/export/class-database.php:269
 msgid "Could not read Database data from config file, aborting backup."
 msgstr ""
 
-#: ../inc/core/export/class-database.php:263
+#: ../inc/core/export/class-database.php:273
 msgid "Could not read Database Tables data from config file, aborting backup."
 msgstr ""
 
@@ -1077,11 +1077,19 @@ msgstr ""
 msgid "Creating config file"
 msgstr ""
 
-#: ../inc/core/export/class-setup.php:165
+#: ../inc/core/export/class-setup.php:64
+msgid "Invalid database prefix."
+msgstr ""
+
+#: ../inc/core/export/class-setup.php:75
+msgid "Invalid database prefix: table does not exist."
+msgstr ""
+
+#: ../inc/core/export/class-setup.php:180
 msgid "Config file created"
 msgstr ""
 
-#: ../inc/core/export/class-setup.php:172, ../inc/core/import/class-check.php:247
+#: ../inc/core/export/class-setup.php:187, ../inc/core/import/class-check.php:247
 msgid "This error is generated manually using Everest Backup debugger."
 msgstr ""
 

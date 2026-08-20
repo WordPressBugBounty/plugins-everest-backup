@@ -2409,13 +2409,22 @@ function everest_backup_verify_nonce( $action ) {
 
 	$nonce = ! empty( $_REQUEST[ $action ] ) ? sanitize_text_field( wp_unslash( $_REQUEST[ $action ] ) ) : '';
 
-	if ( strlen( $nonce ) === 60 ) {
-		return password_verify( get_option( 'everest_backup_ajax_manual_nonce' ), $nonce );
+	if ( 60 === strlen( $nonce ) ) {
+		$stored_nonce = get_option( 'everest_backup_ajax_manual_nonce' );
+
+		if ( empty( $stored_nonce ) ) {
+			// Return false early if the stored option is empty/unset.
+			return false;
+		}
+
+		return password_verify( $stored_nonce, $nonce );
 	}
 
 	if ( $nonce && $action ) {
 		return wp_verify_nonce( $nonce, $action );
 	}
+
+	return false;
 }
 
 /**

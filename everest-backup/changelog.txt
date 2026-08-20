@@ -1,4 +1,7 @@
 == Changelog ==
+== v2.3.13 ==
+ * Patched: WordPress Everest Backup plugin <= 2.3.12 is vulnerable to SQL Injection.
+
 == v2.3.12 ==
  * Fixes: Minor issues
 

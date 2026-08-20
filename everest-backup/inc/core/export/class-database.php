@@ -37,6 +37,11 @@ class Database {
 
 		if ( isset( $params['ebwp_site_db_prefix'] ) ) {
 			$prefix = $params['ebwp_site_db_prefix'];
+
+			// Sanitize: WordPress table prefixes only contain alphanumeric chars and underscores.
+			if ( ! preg_match( '/^[a-zA-Z0-9_]+$/', $prefix ) ) {
+				return;
+			}
 		} else {
 			global $wpdb;
 			$prefix = $wpdb->prefix;
@@ -188,6 +193,11 @@ class Database {
 
 			if ( isset( $params['ebwp_site_db_prefix'] ) ) {
 				$prefix = $params['ebwp_site_db_prefix'];
+
+				// Sanitize: WordPress table prefixes only contain alphanumeric chars and underscores.
+				if ( ! preg_match( '/^[a-zA-Z0-9_]+$/', $prefix ) ) {
+					return;
+				}
 			} else {
 				global $wpdb;
 				$prefix = $wpdb->prefix;

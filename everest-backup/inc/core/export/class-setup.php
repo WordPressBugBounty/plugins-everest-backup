@@ -59,7 +59,22 @@ class Setup {
 		if ( isset( self::$params['ebwp_site_db_prefix'] ) ) {
 			$prefix = self::$params['ebwp_site_db_prefix'];
 
+			// Sanitize: WordPress table prefixes only contain alphanumeric chars and underscores.
+			if ( ! preg_match( '/^[a-zA-Z0-9_]+$/', $prefix ) ) {
+				Logs::error( __( 'Invalid database prefix.', 'everest-backup' ) );
+				return;
+			}
+
 			$table_name = $prefix . 'options';
+
+			// Verify the table actually exists in the database.
+			$table_exists = $wpdb->get_var(
+				$wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name )
+			);
+			if ( ! $table_exists ) {
+				Logs::error( __( 'Invalid database prefix: table does not exist.', 'everest-backup' ) );
+				return;
+			}
 
 			// Query to get the 'siteurl'
 			$url = $wpdb->get_row(
