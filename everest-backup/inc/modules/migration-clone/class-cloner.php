@@ -101,11 +101,20 @@ class Cloner extends Migration_Clone {
 			return;
 		}
 
-		$download_url = $args['download_url'];
-		$size         = $args['size'];
-		$url_parts    = wp_parse_url( $download_url );
-		$filename     = basename( $url_parts['path'] );
-		$package      = everest_backup_get_backup_full_path( $filename, false );
+		$download_url = esc_url_raw( $args['download_url'] );
+		if ( ! wp_http_validate_url( $download_url ) ) {
+			return '';
+		}
+
+		$size      = absint( $args['size'] );
+		$url_parts = wp_parse_url( $download_url );
+		$filename  = sanitize_file_name( basename( $url_parts['path'] ?? '' ) );
+
+		if ( empty( $filename ) || pathinfo( $filename, PATHINFO_EXTENSION ) !== 'ebwp' ) {
+			return '';
+		}
+
+		$package = everest_backup_get_backup_full_path( $filename, false );
 
 		if ( empty( $args['seek'] ) ) {
 			Logs::set_proc_stat(

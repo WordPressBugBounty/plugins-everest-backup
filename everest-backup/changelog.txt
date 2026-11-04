@@ -1,6 +1,19 @@
 == Changelog ==
+== v2.3.14 ==
+ * Security: Resolved unauthenticated remote code execution vulnerability (CVE-2026-39802).
+ * Security: Removed unprivileged AJAX handlers and enforced strict administrator capability checks with nonce validation across all restore endpoints.
+ * Security: Transitioned to Zero-Token architecture, eliminating local token storage and automatically purging legacy token files.
+ * Security: Hardened remote package downloads with host IP validation (SSRF defense), strict .ebwp extension enforcement, and filename sanitization.
+ * Security: Hardened backup directory web server rules (.htaccess) to deny PHP and script execution, with automatic self-upgrade for existing disk installations.
+ * Security: Added application-level directory protection for Nginx and LiteSpeed web servers.
+ * Security: Hardened archive extraction against Zip Slip path traversal.
+ * Fix: Resolved race condition and 400 Bad Request during post-restore cleanup using shutdown hooks.
+ * Fix: Corrected WooCommerce permalinks serialization during site restore.
+ * Dev: Added comprehensive automated test suite covering unit, logic, and adversarial security scenarios.
+
 == v2.3.13 ==
- * Patched: WordPress Everest Backup plugin <= 2.3.12 is vulnerable to SQL Injection.
+ * Update: Tested compatibility up to WordPress 7.1.
+ * Dependency: Upgraded symfony/finder to v8.1.1.
 
 == v2.3.12 ==
  * Fixes: Minor issues

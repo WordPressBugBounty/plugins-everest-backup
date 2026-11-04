@@ -33,10 +33,7 @@ class List_Backup {
 	 */
 	private function register_ajax() {
 		add_action( 'wp_ajax_everest_backup_list_backup_content', array( $this, 'list_backup' ) );
-		add_action( 'wp_ajax_nopriv_everest_backup_list_backup_content', array( $this, 'list_backup' ) );
-
 		add_action( 'wp_ajax_everest_backup_generate_backup_list_file', array( $this, 'generate_backup' ) );
-		add_action( 'wp_ajax_nopriv_everest_backup_generate_backup_list_file', array( $this, 'generate_backup' ) );
 	}
 
 	/**
@@ -47,17 +44,27 @@ class List_Backup {
 	 */
 	public function list_backup() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			return;
+			echo wp_json_encode( false );
+			exit;
 		}
-		$request = everest_backup_get_submitted_data();
-		$file    = $request['file'];
-		$resume  = $request['resume'] ?? false;
-		$c_seek  = $request['c_seek'] ?? false;
-		$path    = everest_backup_get_backup_full_path( $file );
-		if ( file_exists( $path ) ) {
+
+		$request = everest_backup_get_ajax_response( 'everest_backup_list_backup_content' );
+
+		if ( empty( $request ) || empty( $request['file'] ) ) {
+			echo wp_json_encode( false );
+			exit;
+		}
+
+		$file   = basename( $request['file'] );
+		$resume = $request['resume'] ?? false;
+		$c_seek = $request['c_seek'] ?? false;
+		$path   = everest_backup_get_backup_full_path( $file );
+
+		if ( $path && file_exists( $path ) ) {
 			echo wp_json_encode( $this->scan_file( $path, $resume, $c_seek ) );
 			exit;
 		}
+
 		echo wp_json_encode( false );
 		exit;
 	}
@@ -102,16 +109,24 @@ class List_Backup {
 	 */
 	public function generate_backup() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			return;
-		}
-
-		$request = everest_backup_get_submitted_data();
-		if ( ! isset( $request['file'] ) || ! isset( $request['start'] ) ) {
 			echo wp_json_encode( false );
 			exit;
 		}
-		$backup = $request['backup'];
-		$file   = $request['file'];
+
+		$request = everest_backup_get_ajax_response( 'everest_backup_generate_backup_list_file' );
+
+		if ( empty( $request ) ) {
+			echo wp_json_encode( false );
+			exit;
+		}
+
+		if ( ! isset( $request['file'] ) || ! isset( $request['start'] ) || ! isset( $request['backup'] ) ) {
+			echo wp_json_encode( false );
+			exit;
+		}
+
+		$backup = basename( $request['backup'] );
+		$file   = sanitize_file_name( basename( $request['file'] ) );
 		$start  = $request['start'];
 		$end    = $request['end'];
 		$resume = $request['resume'] ?? false;
@@ -119,7 +134,7 @@ class List_Backup {
 
 		$path = everest_backup_get_backup_full_path( $backup );
 
-		if ( file_exists( $path ) ) {
+		if ( $path && file_exists( $path ) ) {
 			$archiver = new Archiver_V2( $path );
 			$archiver->open( 'rb' );
 

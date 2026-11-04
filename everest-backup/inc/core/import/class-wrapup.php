@@ -198,9 +198,6 @@ class Wrapup {
 	 * Run.
 	 */
 	private static function run( $params ) {
-		$token = wp_generate_password( 32, false );
-		set_transient( 'eb_post_restore_token', $token, 5 * MINUTE_IN_SECONDS );
-
 		$metadata = self::get_metadata();
 
 		if ( empty( $metadata['config'] ) ) {
@@ -276,27 +273,22 @@ class Wrapup {
 				update_option( 'active_plugins', $current );
 			} else {
 				$error_in_plugin = array();
+				if ( ! function_exists( 'activate_plugin' ) ) {
+					require_once ABSPATH . 'wp-admin/includes/plugin.php';
+				}
 				foreach ( $active_plugins as $plugin ) {
 					if ( is_plugin_active( $plugin ) ) {
 						continue;
 					}
-					$nonce = wp_rand( 100000000, 999999999 );
-					update_option( 'everest_backup_enable_plugin_token', $nonce );
-					$response = wp_remote_post(
-						add_query_arg(
-							array(
-								'nonce'  => $nonce,
-								'action' => 'everest_backup_activate_plugin',
-								'plugin' => $plugin,
-							),
-							admin_url( 'admin-ajax.php' )
-						)
-					);
-					if ( 200 !== wp_remote_retrieve_response_code( $response ) ) {
+					try {
+						$result = activate_plugin( $plugin, '', is_multisite(), true );
+						if ( is_wp_error( $result ) ) {
+							$error_in_plugin[] = $plugin;
+						}
+					} catch ( \Throwable $e ) {
 						$error_in_plugin[] = $plugin;
 					}
 				}
-				delete_option( 'everest_backup_enable_plugin_token' );
 				if ( ! empty( $error_in_plugin ) ) {
 					Logs::error( 'Following plugins were not activated due to error during their activation: "' . implode( '", "', $error_in_plugin ) . '"' );
 				}
@@ -352,12 +344,11 @@ class Wrapup {
 		update_option( 'permalink_structure', $default_structure );
 
 		// Set WooCommerce specific permalinks
-		$woocommerce_permalinks            = array(
+		$woocommerce_permalinks = array(
 			'product_base'  => '/product',
 			'category_base' => '/product-category',
 			'tag_base'      => '/product-tag',
 		);
-		$serialized_woocommerce_permalinks = maybe_serialize( $woocommerce_permalinks );
-		update_option( 'woocommerce_permalinks', $serialized_woocommerce_permalinks );
+		update_option( 'woocommerce_permalinks', $woocommerce_permalinks );
 	}
 }

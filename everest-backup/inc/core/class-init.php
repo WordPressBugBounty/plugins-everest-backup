@@ -97,15 +97,20 @@ class Init {
 	protected function hooks() {
 		add_action( 'wp_ajax_' . EVEREST_BACKUP_EXPORT_ACTION, '\Everest_Backup\Core\Export::init' );
 
-		// Add both authenticated and non-authenticated handlers for import
-		// This allows restore to continue even after user logout (which happens during database restore)
+		// Import handler - strictly restricted to authenticated administrators.
 		add_action( 'wp_ajax_' . EVEREST_BACKUP_IMPORT_ACTION, array( $this, 'import_with_auth_check' ) );
-		add_action( 'wp_ajax_nopriv_' . EVEREST_BACKUP_IMPORT_ACTION, array( $this, 'import_with_auth_check' ) );
 		add_action( 'rest_api_init', '\Everest_Backup\Core\API::init' );
 
 		add_action(
 			'wp_ajax_' . EVEREST_BACKUP_PROCESS_RUNNING,
 			function () {
+				// Fallback: If a previous process completed ("done") and no lock exists, clean up.
+				if ( file_exists( EVEREST_BACKUP_PROC_STAT_PATH ) && ! file_exists( EVEREST_BACKUP_LOCKFILE_PATH ) ) {
+					$stat = \Everest_Backup\Logs::get_proc_stat();
+					if ( ! empty( $stat['status'] ) && 'done' === $stat['status'] ) {
+						@unlink( EVEREST_BACKUP_PROC_STAT_PATH ); // @phpcs:ignore
+					}
+				}
 				echo wp_json_encode( array( 'process_already_running' => everest_backup_process_running_currently() ) );
 				die;
 			}
@@ -114,32 +119,21 @@ class Init {
 
 	/**
 	 * Import with authentication check.
-	 * Validates either admin capability or restore token before allowing import.
-	 * This allows the restore process to continue even after user logout.
+	 * Strictly requires administrator capabilities and valid WordPress AJAX nonce.
 	 *
 	 * @return void
 	 * @since 2.0.0
+	 * @since 2.3.14 Enforced strict administrator capability check and nonce verification.
 	 */
 	public function import_with_auth_check() {
-		// Check if user is admin with valid nonce
 		$is_admin = current_user_can( 'manage_options' ) &&
-			wp_verify_nonce( $_REQUEST['everest_backup_ajax_nonce'] ?? '', 'everest_backup_ajax_nonce' );
+			check_ajax_referer( 'everest_backup_ajax_nonce', 'everest_backup_ajax_nonce', false );
 
-		// Check for valid restore token if not admin
-		$restore_token = isset( $_REQUEST['restore_token'] ) ?
-			sanitize_text_field( wp_unslash( $_REQUEST['restore_token'] ) ) : '';
-
-		$has_valid_token = false;
-		if ( ! $is_admin && $restore_token ) {
-			$has_valid_token = $this->validate_restore_token( $restore_token );
-		}
-
-		// Deny access if neither condition is met
-		if ( ! $is_admin && ! $has_valid_token ) {
-			\Everest_Backup\Logs::error( 'Unauthorized import attempt - no valid credentials or token' );
+		if ( ! $is_admin ) {
+			\Everest_Backup\Logs::error( 'Unauthorized import attempt - administrator capabilities required' );
 			wp_send_json_error(
 				array(
-					'message' => __( 'Unauthorized. You must be logged in as admin or provide a valid restore token.', 'everest-backup' ),
+					'message' => __( 'Unauthorized. You must be logged in as an administrator to perform this action.', 'everest-backup' ),
 					'code'    => 'unauthorized',
 				),
 				403
@@ -147,37 +141,9 @@ class Init {
 			die;
 		}
 
-		// Log authentication method used
-		if ( $is_admin ) {
-			\Everest_Backup\Logs::info( 'Import authenticated via admin credentials' );
-		} else {
-			\Everest_Backup\Logs::info( 'Import authenticated via restore token (user logged out)' );
-		}
+		\Everest_Backup\Logs::info( 'Import authenticated via admin credentials' );
 
-		// Proceed with import
+		// Proceed with import.
 		\Everest_Backup\Core\Import::init();
-	}
-
-	/**
-	 * Validate the provided restore token against the stored file.
-	 *
-	 * @param string $token The token to validate.
-	 * @return bool True if valid, false otherwise.
-	 * @since 2.0.0
-	 */
-	private function validate_restore_token( $token ) {
-
-		if ( ! defined( 'EVEREST_BACKUP_RESTORE_TOKEN_PATH' ) ) {
-			return false;
-		}
-
-		if ( ! file_exists( EVEREST_BACKUP_RESTORE_TOKEN_PATH ) ) {
-			return false;
-		}
-
-		$stored_token = file_get_contents( EVEREST_BACKUP_RESTORE_TOKEN_PATH );
-
-		// Use hash_equals to prevent timing attacks
-		return hash_equals( $stored_token, $token );
 	}
 }

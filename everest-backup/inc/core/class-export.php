@@ -37,6 +37,11 @@ class Export {
 	 * @param string $current Current file.
 	 */
 	public static function load_file( $current ) {
+		$allowed = array( 'setup', 'database', 'plugins', 'media', 'themes', 'content', 'incremental', 'wrapup' );
+		if ( ! in_array( $current, $allowed, true ) ) {
+			return;
+		}
+
 		$path = EVEREST_BACKUP_CORE_DIR_PATH . "export/class-{$current}.php";
 
 		if ( file_exists( $path ) ) {

@@ -203,6 +203,11 @@ class Extraction {
 					$path = trim( str_replace( 'EBWPFILE_START:', '', $line ) );
 					$path = str_replace( chr( 0 ), '', $path ); // Fix for null byte issue.
 
+					// Sanitize against directory traversal (Zip Slip defense).
+					while ( false !== strpos( $path, '../' ) || false !== strpos( $path, '..\\' ) ) {
+						$path = str_replace( array( '../', '..\\' ), '', $path );
+					}
+
 					if ( false !== strpos( $path, 'ebwp-files' ) ) {
 						$type = 'ebwp-files';
 						$path = everest_backup_current_request_storage_path( $path );
@@ -210,7 +215,13 @@ class Extraction {
 						$_type = strstr( $path, '/', true );
 
 						$type = $_type ? $_type : 'others';
-						$path = wp_normalize_path( WP_CONTENT_DIR . '/' . $path );
+						$path = wp_normalize_path( WP_CONTENT_DIR . '/' . ltrim( $path, '/' ) );
+
+						// Security validation: verify normalized path stays strictly inside WP_CONTENT_DIR.
+						if ( 0 !== strpos( $path, wp_normalize_path( WP_CONTENT_DIR ) ) ) {
+							Logs::error( 'Security alert: Disallowed extraction path detected: ' . esc_html( $path ) );
+							continue;
+						}
 
 						foreach ( self::$exclude_muplugins_list as $mu_plugin ) {
 							if ( substr( $path, -strlen( $mu_plugin ) ) === $mu_plugin ) {

@@ -35,6 +35,11 @@ class Import {
 	 * @param string $current Current file.
 	 */
 	public static function load_file( $current ) {
+		$allowed = array( 'check', 'extraction', 'multisite', 'wrapup' );
+		if ( ! in_array( $current, $allowed, true ) ) {
+			return;
+		}
+
 		$path = EVEREST_BACKUP_CORE_DIR_PATH . "import/class-{$current}.php";
 
 		if ( file_exists( $path ) ) {

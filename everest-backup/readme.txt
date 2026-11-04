@@ -3,9 +3,9 @@ Contributors: pkjha, everestthemes
 Plugin link: https://wpeverestbackup.com/
 Tags: backup, clone, migration, pcloud, migrate wordpress
 Requires at least: 5.6
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.13
+Stable tag: 2.3.14
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -142,5 +142,21 @@ PHP version: 7.4 or later
 MySQL: 5.6 or later
 
 == Changelog ==
+
+= 2.3.14 =
+* Security Fix: Resolved unauthenticated remote code execution vulnerability (CVE-2026-39802).
+* Security Enhancement: Removed unprivileged AJAX handlers (wp_ajax_nopriv_everest_backup_import_core) and enforced strict administrator capability checks with nonce validation across all restore endpoints.
+* Security Enhancement: Transitioned to Zero-Token architecture, eliminating local token storage and automatically purging legacy token files.
+* Security Enhancement: Hardened remote package downloads with host IP validation (SSRF defense), strict .ebwp extension enforcement, and filename sanitization.
+* Security Enhancement: Hardened backup directory web server rules (.htaccess) to deny PHP and script execution, with automatic self-upgrade for existing disk installations.
+* Security Enhancement: Added application-level directory protection for Nginx and LiteSpeed web servers.
+* Security Enhancement: Hardened archive extraction against Zip Slip path traversal.
+* Fix: Resolved race condition and 400 Bad Request during post-restore cleanup using shutdown hooks.
+* Fix: Corrected WooCommerce permalinks serialization during site restore.
+* Dev: Added comprehensive automated test suite covering unit, logic, and adversarial security scenarios.
+
+= 2.3.13 =
+* Update: Tested compatibility up to WordPress 7.1.
+* Dependency: Upgraded symfony/finder to v8.1.1.
 
 [See changelog for all versions](https://plugins.svn.wordpress.org/everest-backup/trunk/changelog.txt).

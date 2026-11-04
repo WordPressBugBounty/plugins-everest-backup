@@ -117,12 +117,20 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
         }
     };
     var removeProcStatFile = function () { return __awaiter(_this, void 0, void 0, function () {
+        var e_1;
         return __generator(this, function (_a) {
             switch (_a.label) {
                 case 0:
                     document.title = prevTitleString;
+                    _a.label = 1;
+                case 1:
+                    _a.trys.push([1, 3, , 4]);
                     return [4 /*yield*/, fetch("".concat(ajaxUrl, "?action=everest_backup_process_status_unlink&everest_backup_ajax_nonce=").concat(_nonce))];
-                case 1: return [2 /*return*/, _a.sent()];
+                case 2: return [2 /*return*/, _a.sent()];
+                case 3:
+                    e_1 = _a.sent();
+                    return [3 /*break*/, 4];
+                case 4: return [2 /*return*/];
             }
         });
     }); };
@@ -178,31 +186,32 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
                                         _a = res.status;
                                         switch (_a) {
                                             case 'done': return [3 /*break*/, 1];
-                                            case 'cloud': return [3 /*break*/, 3];
-                                            case 'error': return [3 /*break*/, 4];
+                                            case 'cloud': return [3 /*break*/, 4];
+                                            case 'error': return [3 /*break*/, 5];
                                         }
-                                        return [3 /*break*/, 5];
-                                    case 1: return [4 /*yield*/, removeProcStatFile()];
+                                        return [3 /*break*/, 6];
+                                    case 1:
+                                        if (!(incrementFileData.length > 0)) return [3 /*break*/, 3];
+                                        return [4 /*yield*/, removeProcStatFile()];
                                     case 2:
                                         _b.sent();
-                                        if (incrementFileData.length > 0) {
-                                            nextFileRestore = incrementFileData.pop();
-                                            beaconSent_1 = triggerSendBecon(nextFileRestore);
-                                            handleProcStats(beaconSent_1);
-                                            return [2 /*return*/];
-                                        }
-                                        handleProcessSuccessError(true);
-                                        return [3 /*break*/, 6];
+                                        nextFileRestore = incrementFileData.pop();
+                                        beaconSent_1 = triggerSendBecon(nextFileRestore);
+                                        handleProcStats(beaconSent_1);
+                                        return [2 /*return*/];
                                     case 3:
-                                        removeProcStatFile();
-                                        return [3 /*break*/, 6];
+                                        handleProcessSuccessError(true);
+                                        return [3 /*break*/, 7];
                                     case 4:
+                                        removeProcStatFile();
+                                        return [3 /*break*/, 7];
+                                    case 5:
                                         lastError = getLastError(res.data);
                                         maybeShowLastError(lastError);
                                         removeProcStatFile();
                                         handleProcessSuccessError(false);
-                                        return [3 /*break*/, 6];
-                                    case 5:
+                                        return [3 /*break*/, 7];
+                                    case 6:
                                         handleProcessDetails(res.detail);
                                         handleProgressInfo(res.message, res.progress);
                                         if (res.restore_token) {
@@ -216,7 +225,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
                                             if (!confirm('This backup uses PHP v' + res.zip_php_version + ', but your site is running v' + res.current_php_version + '. Restoring could cause problems. For a smooth restore, we recommend using the same PHP version for both your backup and your website. Proceed with caution! Do you wish to continue?')) {
                                                 removeProcStatFile();
                                                 window.location.reload();
-                                                return [3 /*break*/, 6];
+                                                return [3 /*break*/, 7];
                                             }
                                             else {
                                                 delete res["version_diff_major"];
@@ -224,7 +233,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
                                                 res.skip_php_version_check = true;
                                                 triggerSendBecon(res);
                                                 setTimeout(function () { return onBeaconSent(); }, resInterval);
-                                                return [3 /*break*/, 6];
+                                                return [3 /*break*/, 7];
                                             }
                                         }
                                         if (!!res.next && res.next.length) {
@@ -234,8 +243,8 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
                                             lastHash = res.hash;
                                         }
                                         setTimeout(function () { return onBeaconSent(); }, resInterval);
-                                        return [3 /*break*/, 6];
-                                    case 6: return [2 /*return*/];
+                                        return [3 /*break*/, 7];
+                                    case 7: return [2 /*return*/];
                                 }
                             });
                         }); }).catch(function (err) {

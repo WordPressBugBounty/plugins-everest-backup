@@ -83,6 +83,25 @@ class Backup_Directory {
 	 */
 	public function create( $regenerate = false ) {
 
+		// Cleanup any lingering legacy token files.
+		$legacy_token = wp_normalize_path( $this->backup_directory_path . '/.RESTORE_TOKEN' );
+		if ( file_exists( $legacy_token ) ) {
+			@unlink( $legacy_token ); // phpcs:ignore
+		}
+		$php_token = wp_normalize_path( $this->backup_directory_path . '/.restore_token.php' );
+		if ( file_exists( $php_token ) ) {
+			@unlink( $php_token ); // phpcs:ignore
+		}
+
+		// Ensure .htaccess is upgraded to hardened security rules for existing installations.
+		$htaccess_file = wp_normalize_path( $this->backup_directory_path . '/.htaccess' );
+		if ( file_exists( $htaccess_file ) ) {
+			$current_content = (string) @file_get_contents( $htaccess_file );
+			if ( false !== strpos( $current_content, 'php|ebwp' ) || false === strpos( $current_content, 'mod_authz_core.c' ) ) {
+				$this->filesystem->writefile( $htaccess_file, $this->htaccess_content() );
+			}
+		}
+
 		if ( $regenerate ) {
 			$files = $this->get_files();
 			if ( is_array( $files ) && ! empty( $files ) ) {
@@ -422,7 +441,7 @@ class Backup_Directory {
 	protected function get_security_files() {
 		$files_and_contents = array(
 			'.htaccess'                              => $this->htaccess_content(),
-			'index.php'                              => '<?php',
+			'index.php'                              => "<?php\n// Silence is golden.\nexit;\n",
 			'index.html'                             => '',
 			'.PROCSTAT'                              => '{}',
 			'.LOCKFILE'                              => '',
@@ -479,10 +498,19 @@ class Backup_Directory {
 				'Order Deny,Allow',
 				'Deny from all',
 				'</FilesMatch>',
-				'<FilesMatch "\.(txt|php|ebwp)$">',
+				'<FilesMatch "\.ebwp$">',
 				'Order Allow,Deny',
 				'Allow from all',
 				'</FilesMatch>',
+				'<FilesMatch "\.(php|phtml|php3|php4|php5|php7|php8|phps|html|htm)$">',
+				'Order Deny,Allow',
+				'Deny from all',
+				'</FilesMatch>',
+				'<IfModule mod_authz_core.c>',
+				'<FilesMatch "\.(php|phtml|php3|php4|php5|php7|php8|phps|html|htm)$">',
+				'Require all denied',
+				'</FilesMatch>',
+				'</IfModule>',
 			)
 		);
 	}

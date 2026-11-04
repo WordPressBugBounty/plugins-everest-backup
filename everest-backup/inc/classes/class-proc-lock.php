@@ -32,6 +32,13 @@ class Proc_Lock {
 	protected static $lockfile = EVEREST_BACKUP_LOCKFILE_PATH;
 
 	/**
+	 * Cached lock data.
+	 *
+	 * @var array
+	 */
+	protected static $cached = array();
+
+	/**
 	 * Set process lock.
 	 *
 	 * @param string   $type Process type. @see `everest_backup_get_process_types`.
@@ -41,6 +48,7 @@ class Proc_Lock {
 	 * @return void
 	 */
 	public static function set( $type, $time = null, $request_id = null ) {
+		self::$cached = array();
 
 		$json = wp_json_encode(
 			array(
@@ -65,26 +73,25 @@ class Proc_Lock {
 	 */
 	public static function get() {
 		if ( ! file_exists( self::$lockfile ) ) {
+			self::$cached = array();
 			return array();
 		}
 
-		static $cached = array();
-
-		if ( $cached ) {
-			$cached['is_stale'] = self::is_stale( $cached );
-			return $cached;
+		if ( self::$cached ) {
+			self::$cached['is_stale'] = self::is_stale( self::$cached );
+			return self::$cached;
 		}
 
 		$encrypted = Filesystem::init()->get_file_content( self::$lockfile );
 		$content   = everest_backup_hex2str( $encrypted );
 
 		if ( $content ) {
-			$cached = (array) json_decode( $content, true );
+			self::$cached = (array) json_decode( $content, true );
 
-			$cached['is_stale'] = self::is_stale( $cached );
+			self::$cached['is_stale'] = self::is_stale( self::$cached );
 		}
 
-		return $cached;
+		return self::$cached;
 	}
 
 	/**
@@ -114,6 +121,7 @@ class Proc_Lock {
 	 * @return void
 	 */
 	public static function delete() {
+		self::$cached = array();
 		if ( file_exists( self::$lockfile ) ) {
 			unlink( self::$lockfile ); // @phpcs:ignore
 		}

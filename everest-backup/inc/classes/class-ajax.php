@@ -62,8 +62,7 @@ class Ajax {
 		add_action( 'wp_ajax_nopriv_everest_process_status', array( $this, 'process_status' ) );
 		add_action( 'wp_ajax_everest_process_status', array( $this, 'process_status' ) );
 
-		// Cloud storage availability check (available to both authenticated and non-authenticated users).
-		add_action( 'wp_ajax_nopriv_everest_backup_cloud_available_storage', array( $this, 'cloud_available_storage' ) );
+		// Cloud storage availability check (admin only).
 		add_action( 'wp_ajax_everest_backup_cloud_available_storage', array( $this, 'cloud_available_storage' ) );
 
 		// Security Note: nopriv action is disabled to prevent non-privileged users from unlinking process status files.
@@ -73,13 +72,12 @@ class Ajax {
 		add_action( 'wp_ajax_everest_backup_process_status_unlink', array( $this, 'process_status_unlink' ) );
 
 		// Security Note: nopriv action is disabled to prevent non-privileged users from activating plugins.
-		add_action( 'wp_ajax_nopriv_everest_backup_activate_plugin', array( $this, 'activate_plugin' ) );
+		// add_action( 'wp_ajax_nopriv_everest_backup_activate_plugin', array( $this, 'activate_plugin' ) );
 
 		// Plugin activation handler (admin only).
 		add_action( 'wp_ajax_everest_backup_activate_plugin', array( $this, 'activate_plugin' ) );
 
-		// Staging site creation (available to both authenticated and non-authenticated users).
-		add_action( 'wp_ajax_nopriv_everest_backup_create_new_staging', array( $this, 'create_new_staging' ) );
+		// Staging site creation (admin only).
 		add_action( 'wp_ajax_everest_backup_create_new_staging', array( $this, 'create_new_staging' ) );
 	}
 
@@ -95,13 +93,16 @@ class Ajax {
 	 */
 	public function process_status() {
 		// Check if user is admin with valid nonce.
-		$can_access = current_user_can( 'manage_options' ) && wp_verify_nonce( $_GET['everest_backup_ajax_nonce'], 'everest_backup_ajax_nonce' );
+		$is_admin = current_user_can( 'manage_options' ) && wp_verify_nonce( $_GET['everest_backup_ajax_nonce'] ?? '', 'everest_backup_ajax_nonce' );
 
-		// Check for valid restore token if not admin.
-		$restore_token = isset( $_GET['restore_token'] ) ? sanitize_text_field( wp_unslash( $_GET['restore_token'] ) ) : '';
-
-		if ( ! $can_access && $restore_token ) {
-			$can_access = $this->validate_restore_token( $restore_token );
+		// If user was logged out (e.g. database restore just completed), allow reading progress
+		// ONLY if an active restore process is in-process or marked done.
+		$can_access = $is_admin;
+		if ( ! $can_access ) {
+			$procstat = Logs::get_proc_stat();
+			if ( ! empty( $procstat['status'] ) && in_array( $procstat['status'], array( 'in-process', 'done' ), true ) ) {
+				$can_access = true;
+			}
 		}
 
 		// Deny access if neither condition is met.
@@ -112,20 +113,19 @@ class Ajax {
 
 		$logs = Logs::get_proc_stat();
 
-		// If user is admin (or has valid nonce) but doesn't have the token yet, send it in the response.
-		// This helps if the frontend lost the token or needs to re-sync.
-		if ( current_user_can( 'manage_options' ) ) {
-			$token_path = EVEREST_BACKUP_RESTORE_TOKEN_PATH;
-
-			if ( file_exists( $token_path ) ) {
-				$logs['restore_token'] = file_get_contents( $token_path );
-			} else {
-				// create
-				$this->generate_restore_token();
-				Logs::info( 'Token Created at ' . $token_path );
-			}
-		} else {
-			Logs::info( 'User cannot manage options' );
+		// Clean up process status on shutdown ONLY after the final "done" response is sent to the client.
+		if ( ! empty( $logs['status'] ) && 'done' === $logs['status'] ) {
+			register_shutdown_function(
+				function () {
+					if ( file_exists( EVEREST_BACKUP_PROC_STAT_PATH ) ) {
+						@unlink( EVEREST_BACKUP_PROC_STAT_PATH ); // @phpcs:ignore
+					}
+					if ( file_exists( EVEREST_BACKUP_LOCKFILE_PATH ) ) {
+						@unlink( EVEREST_BACKUP_LOCKFILE_PATH ); // @phpcs:ignore
+					}
+					everest_backup_unset_rest_properties();
+				}
+			);
 		}
 
 		wp_send_json( $logs );
@@ -134,32 +134,26 @@ class Ajax {
 	/**
 	 * Clean up process status files and transients after backup/restore completion.
 	 *
-	 * Removes process status file, lock file, and temporary nonces.
-	 * Only accessible to administrators.
+	 * Removes process status file and lock file.
+	 * Strictly accessible to administrators with valid nonce.
 	 *
 	 * @return void
 	 */
 	public function process_status_unlink() {
-		// Verify user has permission to delete logs.
 		check_ajax_referer( 'everest_backup_ajax_nonce', 'everest_backup_ajax_nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
-			die;
+			wp_die( -1, 403 );
 		}
 
 		// Delete process status file if it exists.
 		if ( file_exists( EVEREST_BACKUP_PROC_STAT_PATH ) ) {
-			@unlink(EVEREST_BACKUP_PROC_STAT_PATH); // @phpcs:ignore
+			@unlink( EVEREST_BACKUP_PROC_STAT_PATH ); // @phpcs:ignore
 		}
 
 		if ( file_exists( EVEREST_BACKUP_LOCKFILE_PATH ) ) {
 			// Delete lock file if it exists.
-			@unlink(EVEREST_BACKUP_LOCKFILE_PATH); // @phpcs:ignore
-		}
-
-		// Delete restore token file if it exists.
-		if ( file_exists( EVEREST_BACKUP_RESTORE_TOKEN_PATH ) ) {
-			@unlink(EVEREST_BACKUP_RESTORE_TOKEN_PATH); // @phpcs:ignore
+			@unlink( EVEREST_BACKUP_LOCKFILE_PATH ); // @phpcs:ignore
 		}
 
 		// Clean up REST API properties.
@@ -615,9 +609,6 @@ class Ajax {
 		/* translators: %s is the restore start time. */
 		Logs::info( sprintf( __( 'Restore started at: %s', 'everest-backup' ), wp_date( 'h:i:s A', $timer_start ) ) );
 
-		// Generate a restore token for this session.
-		$this->generate_restore_token();
-
 		// Update progress: Starting extraction.
 		Logs::set_proc_stat(
 			array(
@@ -709,32 +700,6 @@ class Ajax {
 		// Activation failed.
 		http_response_code( 500 );
 		wp_send_json_error();
-	}
-
-	/**
-	 * Generate a unique token for the restore process and save it to a file.
-	 *
-	 * @return string The generated token.
-	 */
-	private function generate_restore_token() {
-		$token = wp_generate_password( 64, false );
-		Filesystem::init()->writefile( EVEREST_BACKUP_RESTORE_TOKEN_PATH, $token );
-		return $token;
-	}
-
-	/**
-	 * Validate the provided restore token against the stored file.
-	 *
-	 * @param string $token The token to validate.
-	 * @return bool True if valid, false otherwise.
-	 */
-	private function validate_restore_token( $token ) {
-		if ( ! file_exists( EVEREST_BACKUP_RESTORE_TOKEN_PATH ) ) {
-			return false;
-		}
-
-		$stored_token = file_get_contents( EVEREST_BACKUP_RESTORE_TOKEN_PATH );
-		return hash_equals( $stored_token, $token );
 	}
 }
 

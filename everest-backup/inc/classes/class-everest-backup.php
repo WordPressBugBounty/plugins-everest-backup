@@ -73,12 +73,9 @@ if ( ! class_exists( 'Everest_Backup' ) ) {
 		 * Prevent direct access to security vulnerable files.
 		 */
 		public function restrict_specific_directories() {
-			$requested_file = $_SERVER['REQUEST_URI'];
+			$requested_file = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 
-			if ( preg_match( '/\/wp-content\/ebwp-backups\/.PROCSTAT/', $requested_file ) ) {
-				wp_die( 'Access Denied: You do not have permission to view this file.', 'Access Denied', array( 'response' => 403 ) );
-			}
-			if ( preg_match( '/\/wp-content\/ebwp-backups\/.LOCKFILE/', $requested_file ) ) {
+			if ( preg_match( '/\/wp-content\/ebwp-backups\/(\..*|.*\.sql|.*\.json|.*\.log|.*\.php\b|.*\.html?\b)/i', $requested_file ) ) {
 				wp_die( 'Access Denied: You do not have permission to view this file.', 'Access Denied', array( 'response' => 403 ) );
 			}
 		}
@@ -122,6 +119,19 @@ if ( ! class_exists( 'Everest_Backup' ) ) {
 		 */
 		public function on_plugins_loaded() {
 			$this->on_cloud_logout();
+
+			// Remove any lingering legacy token files.
+			if ( defined( 'EVEREST_BACKUP_BACKUP_DIR_PATH' ) ) {
+				$legacy_token = wp_normalize_path( EVEREST_BACKUP_BACKUP_DIR_PATH . '/.RESTORE_TOKEN' );
+				if ( file_exists( $legacy_token ) ) {
+					@unlink( $legacy_token ); // phpcs:ignore
+				}
+				$php_token = wp_normalize_path( EVEREST_BACKUP_BACKUP_DIR_PATH . '/.restore_token.php' );
+				if ( file_exists( $php_token ) ) {
+					@unlink( $php_token ); // phpcs:ignore
+				}
+			}
+
 			do_action( 'everest_backup_loaded', $this );
 		}
 
