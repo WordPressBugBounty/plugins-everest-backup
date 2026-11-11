@@ -117,6 +117,7 @@ $everest_backup_addons_data = ! empty( $everest_backup_addons['data'] ) ? $evere
 													<form method="post">
 														<input type="hidden" name="page" value="everest-backup-addons">
 														<input type="hidden" name="plugin" value="<?php echo esc_attr( $addon_data['plugin'] ); ?>">
+														<?php wp_nonce_field( 'everest_backup_activate_addon_nonce' ); ?>
 														<button type="submit" class="button button-primary"><span class="dashicons dashicons-plugins-checked"></span> <?php esc_html_e( 'Activate', 'everest-backup' ); ?></button>
 													</form>
 													<?php

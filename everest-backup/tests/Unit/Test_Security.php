@@ -315,4 +315,62 @@ class Test_Security extends TestCase {
 		$this->expectException( \RuntimeException::class, 403 );
 		$init->import_with_auth_check();
 	}
+
+	/**
+	 * Test activate_addon access control:
+	 * - Unauthenticated caller is blocked.
+	 * - Unauthorized user without activate_plugins capability is blocked.
+	 * - Admin with missing or invalid nonce is blocked with security check failed notice.
+	 * - Admin with valid nonce proceeds.
+	 */
+	public function test_activate_addon_access_control() {
+		global $mock_current_user;
+
+		require_once dirname( __DIR__, 2 ) . '/inc/classes/class-everest-backup.php';
+
+		$instance   = \Everest_Backup::init();
+		$reflection = new \ReflectionMethod( $instance, 'activate_addon' );
+		$reflection->setAccessible( true );
+
+		// 1. Unauthenticated user.
+		$mock_current_user = array();
+		$_POST             = array(
+			'page'   => 'everest-backup-addons',
+			'plugin' => 'everest-backup-dummy/dummy.php',
+		);
+		unset( $_SESSION['ebwp_notice'] );
+		$reflection->invoke( $instance );
+		$this->assertArrayNotHasKey( 'ebwp_notice', $_SESSION ?? array(), 'Unauthenticated user must return early without activating or setting error notice.' );
+
+		// 2. User without activate_plugins capability (e.g. subscriber).
+		$mock_current_user = array(
+			'id'           => 99,
+			'roles'        => array( 'subscriber' ),
+			'capabilities' => array( 'read' => true ),
+		);
+		$reflection->invoke( $instance );
+		$this->assertArrayNotHasKey( 'ebwp_notice', $_SESSION ?? array(), 'Subscriber must return early without activating.' );
+
+		// 3. Admin user with missing / invalid nonce.
+		$mock_current_user = array(
+			'id'           => 1,
+			'roles'        => array( 'administrator' ),
+			'capabilities' => array( 'activate_plugins' => true ),
+		);
+		$_POST['_wpnonce'] = 'invalid_nonce';
+		@$reflection->invoke( $instance );
+		$this->assertEquals( 'notice-error', $_SESSION['ebwp_notice']['type'] ?? '' );
+		$this->assertEquals( 'Security check failed.', $_SESSION['ebwp_notice']['notice'] ?? '' );
+
+		// 4. Admin user with valid nonce.
+		$_POST['_wpnonce'] = wp_create_nonce( 'everest_backup_activate_addon_nonce' );
+		unset( $_SESSION['ebwp_notice'] );
+		@$reflection->invoke( $instance );
+		$this->assertEquals( 'notice-success', $_SESSION['ebwp_notice']['type'] ?? '' );
+		$this->assertEquals( 'Addon activated.', $_SESSION['ebwp_notice']['notice'] ?? '' );
+
+		// Cleanup.
+		$_POST = array();
+		unset( $_SESSION['ebwp_notice'] );
+	}
 }

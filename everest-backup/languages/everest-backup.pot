@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04 02:29+0000\n"
+"POT-Creation-Date: 2026-11-07 14:39+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -62,146 +62,154 @@ msgstr ""
 msgid "Using dummy file to check free space (it can take some time)."
 msgstr ""
 
+#: ../inc/functions.php:831
+msgid "You do not have permission to activate plugins."
+msgstr ""
+
+#: ../inc/functions.php:837
+msgid "Invalid Everest Backup addon."
+msgstr ""
+
 #. translators: %s is the memory used value.
-#: ../inc/functions.php:1398
+#: ../inc/functions.php:1409
 msgid "Memory used: %s"
 msgstr ""
 
-#: ../inc/functions.php:1571
+#: ../inc/functions.php:1582
 msgid "Hourly ( PRO )"
 msgstr ""
 
-#: ../inc/functions.php:1575
+#: ../inc/functions.php:1586
 msgid "Daily ( PRO )"
 msgstr ""
 
-#: ../inc/functions.php:1579
+#: ../inc/functions.php:1590
 msgid "Weekly ( PRO )"
 msgstr ""
 
-#: ../inc/functions.php:1583
+#: ../inc/functions.php:1594
 msgid "Monthly"
 msgstr ""
 
-#: ../inc/functions.php:1587
+#: ../inc/functions.php:1598
 msgid "Yearly"
 msgstr ""
 
-#: ../inc/functions.php:1604
+#: ../inc/functions.php:1615
 msgid "Local Web Server"
 msgstr ""
 
-#: ../inc/functions.php:1605
+#: ../inc/functions.php:1616
 msgid "Save the backup package locally on your host server."
 msgstr ""
 
-#: ../inc/functions.php:1706
+#: ../inc/functions.php:1717
 msgid "Database (Sql)"
 msgstr ""
 
-#: ../inc/functions.php:1707
+#: ../inc/functions.php:1718
 msgid "Ignore database"
 msgstr ""
 
-#: ../inc/functions.php:1711
+#: ../inc/functions.php:1722
 msgid "Plugins (Files)"
 msgstr ""
 
-#: ../inc/functions.php:1712
+#: ../inc/functions.php:1723
 msgid "Ignore plugins"
 msgstr ""
 
-#: ../inc/functions.php:1716
+#: ../inc/functions.php:1727
 msgid "Themes (Files)"
 msgstr ""
 
-#: ../inc/functions.php:1717
+#: ../inc/functions.php:1728
 msgid "Ignore themes"
 msgstr ""
 
-#: ../inc/functions.php:1721
+#: ../inc/functions.php:1732
 msgid "Media (Files)"
 msgstr ""
 
-#: ../inc/functions.php:1722
+#: ../inc/functions.php:1733
 msgid "Ignore media"
 msgstr ""
 
-#: ../inc/functions.php:1726
+#: ../inc/functions.php:1737
 msgid "Others (Files)"
 msgstr ""
 
-#: ../inc/functions.php:1727
+#: ../inc/functions.php:1738
 msgid "Ignore other files and folders from wp-content folder"
 msgstr ""
 
-#: ../inc/functions.php:1777, ../inc/classes/class-admin-menu.php:372, ../inc/classes/class-admin-menu.php:373, ../inc/modules/tabs/class-settings-tab.php:78
+#: ../inc/functions.php:1788, ../inc/classes/class-admin-menu.php:372, ../inc/classes/class-admin-menu.php:373, ../inc/modules/tabs/class-settings-tab.php:78
 msgid "Debug"
 msgstr ""
 
-#: ../inc/functions.php:1778, ../inc/views/backup.php:53
+#: ../inc/functions.php:1789, ../inc/views/backup.php:53
 msgid "Abort"
 msgstr ""
 
-#: ../inc/functions.php:1779, ../inc/classes/class-admin-menu.php:188, ../inc/classes/class-admin-menu.php:214, ../inc/classes/class-admin-menu.php:215, ../inc/views/backup/schedule-backup.php:87, ../inc/views/backup/schedule-backup.php:172
+#: ../inc/functions.php:1790, ../inc/classes/class-admin-menu.php:188, ../inc/classes/class-admin-menu.php:214, ../inc/classes/class-admin-menu.php:215, ../inc/views/backup/schedule-backup.php:87, ../inc/views/backup/schedule-backup.php:172
 msgid "Backup"
 msgstr ""
 
-#: ../inc/functions.php:1780, ../inc/views/restore.php:255, ../inc/views/restore.php:210, ../inc/modules/history/class-history-table.php:529, ../inc/modules/history/class-history-table.php:521, ../inc/modules/history/class-history-table.php:513
+#: ../inc/functions.php:1791, ../inc/views/restore.php:255, ../inc/views/restore.php:210, ../inc/modules/history/class-history-table.php:529, ../inc/modules/history/class-history-table.php:521, ../inc/modules/history/class-history-table.php:513
 msgid "Rollback"
 msgstr ""
 
-#: ../inc/functions.php:1781, ../inc/classes/class-admin-menu.php:222, ../inc/classes/class-admin-menu.php:223
+#: ../inc/functions.php:1792, ../inc/classes/class-admin-menu.php:222, ../inc/classes/class-admin-menu.php:223
 msgid "Restore"
 msgstr ""
 
-#: ../inc/functions.php:1782, ../inc/classes/class-admin-menu.php:330, ../inc/classes/class-admin-menu.php:331, ../inc/modules/tabs/class-migration-clone-tab.php:63, ../inc/views/migration-clone/clone.php:110
+#: ../inc/functions.php:1793, ../inc/classes/class-admin-menu.php:330, ../inc/classes/class-admin-menu.php:331, ../inc/modules/tabs/class-migration-clone-tab.php:63, ../inc/views/migration-clone/clone.php:110
 msgid "Clone"
 msgstr ""
 
-#: ../inc/functions.php:1783, ../inc/classes/class-admin-menu.php:288, ../inc/classes/class-admin-menu.php:289, ../inc/modules/tabs/class-backup-tab.php:64
+#: ../inc/functions.php:1794, ../inc/classes/class-admin-menu.php:288, ../inc/classes/class-admin-menu.php:289, ../inc/modules/tabs/class-backup-tab.php:64
 msgid "Schedule Backup"
 msgstr ""
 
-#: ../inc/functions.php:1784
+#: ../inc/functions.php:1795
 msgid "Schedule Increment"
 msgstr ""
 
-#: ../inc/functions.php:1785
+#: ../inc/functions.php:1796
 msgid "Upload to Cloud"
 msgstr ""
 
 #. translators: action
-#: ../inc/functions.php:2183
+#: ../inc/functions.php:2194
 msgid "Nonce verification failed. Action: \"%s\""
 msgstr ""
 
-#: ../inc/functions.php:2189
+#: ../inc/functions.php:2200
 msgid "Permission denied."
 msgstr ""
 
-#: ../inc/functions.php:2205
+#: ../inc/functions.php:2216
 msgid "Invalid action provided."
 msgstr ""
 
 #. translators: expected action and received
-#: ../inc/functions.php:2209
+#: ../inc/functions.php:2220
 msgid "Expected action: %1$s Received: %2$s"
 msgstr ""
 
-#: ../inc/functions.php:2778
+#: ../inc/functions.php:2789
 msgid "--- Select ---"
 msgstr ""
 
-#: ../inc/functions.php:2901, ../inc/views/backup/schedule-backup.php:41
+#: ../inc/functions.php:2912, ../inc/views/backup/schedule-backup.php:41
 msgid "Enable"
 msgstr ""
 
-#: ../inc/functions.php:2902
+#: ../inc/functions.php:2913
 msgid "Disable"
 msgstr ""
 
-#: ../inc/functions.php:3310
+#: ../inc/functions.php:3321
 msgid "Could not write tables to config file."
 msgstr ""
 
@@ -229,7 +237,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:262, ../inc/classes/class-admin-menu.php:263, ../inc/classes/class-everest-backup.php:1025
+#: ../inc/classes/class-admin-menu.php:262, ../inc/classes/class-admin-menu.php:263, ../inc/classes/class-everest-backup.php:1037
 msgid "Addons"
 msgstr ""
 
@@ -471,132 +479,136 @@ msgstr ""
 msgid "Everest Backup process that was running since %1$s has been forcefully aborted by: %2$s"
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:654
+#: ../inc/classes/class-everest-backup.php:661
+msgid "Security check failed."
+msgstr ""
+
+#: ../inc/classes/class-everest-backup.php:666
 msgid "Plugin slug empty."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:661
+#: ../inc/classes/class-everest-backup.php:673
 msgid "Addon activated."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:685
+#: ../inc/classes/class-everest-backup.php:697
 msgid "Nonce verification failed."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:705
+#: ../inc/classes/class-everest-backup.php:717
 msgid "Settings saved."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:730
+#: ../inc/classes/class-everest-backup.php:742
 msgid "Previous Location: "
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:731
+#: ../inc/classes/class-everest-backup.php:743
 msgid "New Location: "
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:732
+#: ../inc/classes/class-everest-backup.php:744
 msgid "Date and Time: "
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:739
+#: ../inc/classes/class-everest-backup.php:751
 msgid "Schedule Backup Storage location changed"
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:740
+#: ../inc/classes/class-everest-backup.php:752
 msgid "Hello, "
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:741
+#: ../inc/classes/class-everest-backup.php:753
 msgid "We’re writing to inform you that the scheduled backup storage location for your Everest Backup setup has been updated."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:742
+#: ../inc/classes/class-everest-backup.php:754
 msgid "While normally it would not be of much concern, as you have schedule backup enabled, it is important to know that this resets the increment process for new location."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:743
+#: ../inc/classes/class-everest-backup.php:755
 msgid "If the change was intentional, no further action is needed. However, if this was not intentional or authorized, please review your settings immediately to ensure your backups remain consistent."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:744
+#: ../inc/classes/class-everest-backup.php:756
 msgid "Change Details:"
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:748
+#: ../inc/classes/class-everest-backup.php:760
 msgid "If you need assistance, feel free to contact us at "
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:749
+#: ../inc/classes/class-everest-backup.php:761
 msgid "Thank you for choosing Everest Backup! "
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:750
+#: ../inc/classes/class-everest-backup.php:762
 msgid "Best regards, "
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:844
+#: ../inc/classes/class-everest-backup.php:856
 msgid "does not exists."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:860
+#: ../inc/classes/class-everest-backup.php:872
 msgid "successfully removed from the server."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:873
+#: ../inc/classes/class-everest-backup.php:885
 msgid "Unable to remove file"
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1008
+#: ../inc/classes/class-everest-backup.php:1020
 msgid "EBWP File"
 msgstr ""
 
 #. translators: Here, %1$s is the size limit set by the server and %2$s is link to addons page.
-#: ../inc/classes/class-everest-backup.php:1039
+#: ../inc/classes/class-everest-backup.php:1051
 msgid "The file size is larger than %1$s. View %2$s to bypass server upload limit."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1040
+#: ../inc/classes/class-everest-backup.php:1052
 msgid "Download File"
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1041, ../inc/views/migration-clone/migration.php:34
+#: ../inc/classes/class-everest-backup.php:1053, ../inc/views/migration-clone/migration.php:34
 msgid "Generate Migration Key"
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1042
+#: ../inc/classes/class-everest-backup.php:1054
 msgid "Initializing backup"
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1043
+#: ../inc/classes/class-everest-backup.php:1055
 msgid "Please wait while we are doing the backup. You will get a detailed log after the backup is completed."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1044
+#: ../inc/classes/class-everest-backup.php:1056
 msgid "Restoration is in progress, please do not close this tab or window."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1045, ../inc/views/restore.php:60
+#: ../inc/classes/class-everest-backup.php:1057, ../inc/views/restore.php:60
 msgid "Uploading package..."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1046
+#: ../inc/classes/class-everest-backup.php:1058
 msgid "Package uploaded. Click \"Restore\" to start the restore."
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1047
+#: ../inc/classes/class-everest-backup.php:1059
 msgid "Are you sure you want to stop this backup process?"
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1048
+#: ../inc/classes/class-everest-backup.php:1060
 msgid "View Logs"
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1093
+#: ../inc/classes/class-everest-backup.php:1105
 msgid "Warning!"
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1094, ../inc/views/template-parts/modal.php:103
+#: ../inc/classes/class-everest-backup.php:1106, ../inc/views/template-parts/modal.php:103
 msgid "Everest Backup requires these functions to work: %s <br>Please contact your host to enable the mentioned functions."
 msgstr ""
 
@@ -1655,23 +1667,23 @@ msgstr ""
 msgid "PREMIUM"
 msgstr ""
 
-#: ../inc/views/addons/listings.php:137
+#: ../inc/views/addons/listings.php:138
 msgid "Buy Now"
 msgstr ""
 
-#: ../inc/views/addons/listings.php:126
+#: ../inc/views/addons/listings.php:127
 msgid "Installing..."
 msgstr ""
 
-#: ../inc/views/addons/listings.php:129
+#: ../inc/views/addons/listings.php:130
 msgid "View Details"
 msgstr ""
 
-#: ../inc/views/addons/listings.php:133
+#: ../inc/views/addons/listings.php:134
 msgid "Install & Activate"
 msgstr ""
 
-#: ../inc/views/addons/listings.php:120
+#: ../inc/views/addons/listings.php:121
 msgid "Activate"
 msgstr ""
 

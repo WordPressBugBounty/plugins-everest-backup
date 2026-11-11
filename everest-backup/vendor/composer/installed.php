@@ -3,7 +3,7 @@
         'name' => 'everest-backup/everest-backup',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '365b5b98c37ac2fd4ee5b59c0a12602e965f4bdb',
+        'reference' => '06352396749e64c24e3b04b04639d4012ba2c7d8',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'everest-backup/everest-backup' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '365b5b98c37ac2fd4ee5b59c0a12602e965f4bdb',
+            'reference' => '06352396749e64c24e3b04b04639d4012ba2c7d8',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -22,7 +22,7 @@
         'nelexa/zip' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => 'd25c2ab6b993157f18bc88a753a864ce23213f60',
+            'reference' => 'e2fb47c8e740d4709c8229973f05070bffa8008e',
             'type' => 'library',
             'install_path' => __DIR__ . '/../nelexa/zip',
             'aliases' => array(
@@ -40,9 +40,9 @@
             'dev_requirement' => false,
         ),
         'symfony/finder' => array(
-            'pretty_version' => 'v8.1.10',
-            'version' => '8.1.10.0',
-            'reference' => '2f4c0f26106520d82e1b71759d2fb8d32d8b7a43',
+            'pretty_version' => 'v8.1.11',
+            'version' => '8.1.11.0',
+            'reference' => 'a2902e479ba5691d20d51d100a715ea19ad2c837',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/finder',
             'aliases' => array(),

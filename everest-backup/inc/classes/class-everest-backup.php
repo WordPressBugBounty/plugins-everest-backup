@@ -650,6 +650,18 @@ if ( ! class_exists( 'Everest_Backup' ) ) {
 				return;
 			}
 
+			// Checked logged in or not and user has capability to activate plugins. and also nonce verify.
+			if ( ! is_user_logged_in() || ! current_user_can( 'activate_plugins' ) ) {
+				return;
+			}
+
+			$nonce = ! empty( $data['_wpnonce'] ) ? $data['_wpnonce'] : ( ! empty( $data['everest_backup_activate_addon_nonce'] ) ? $data['everest_backup_activate_addon_nonce'] : '' );
+
+			if ( empty( $nonce ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $nonce ) ), 'everest_backup_activate_addon_nonce' ) ) {
+				everest_backup_set_notice( __( 'Security check failed.', 'everest-backup' ), 'notice-error' );
+				return;
+			}
+
 			if ( empty( $data['plugin'] ) ) {
 				everest_backup_set_notice( __( 'Plugin slug empty.', 'everest-backup' ), 'notice-error' );
 				return;

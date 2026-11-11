@@ -1,4 +1,8 @@
 == Changelog ==
+
+== v2.3.15 ==
+  * Patched : Everest Backup <= 2.3.13 - Unauthenticated Arbitrary Plugin Activation via 'page' and 'plugin' POST Parameters
+
 == v2.3.14 ==
  * Security: Resolved unauthenticated remote code execution vulnerability (CVE-2026-39802).
  * Security: Removed unprivileged AJAX handlers and enforced strict administrator capability checks with nonce validation across all restore endpoints.

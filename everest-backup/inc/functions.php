@@ -826,6 +826,17 @@ function everest_backup_is_ebwp_page() {
  * @since 1.0.5
  */
 function everest_backup_activate_ebwp_addon( $plugin ) {
+	// Prevent unauthorized users from activating the addon.
+	if ( ! is_user_logged_in() || ! current_user_can( 'activate_plugins' ) ) {
+		return new \WP_Error( 'unauthorized', __( 'You do not have permission to activate plugins.', 'everest-backup' ) );
+	}
+
+	$plugin = plugin_basename( sanitize_text_field( $plugin ) );
+
+	if ( 0 !== strpos( $plugin, 'everest-backup-' ) ) {
+		return new \WP_Error( 'invalid_addon', __( 'Invalid Everest Backup addon.', 'everest-backup' ) );
+	}
+
 	return activate_plugin( $plugin, '', is_multisite() );
 }
 
