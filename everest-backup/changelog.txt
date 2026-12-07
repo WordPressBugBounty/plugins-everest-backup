@@ -1,5 +1,8 @@
 == Changelog ==
 
+== v2.3.16 ==
+ * Security: Resolved Cross-Site Scripting (XSS) vulnerability in history table (CVE-2026-125853).
+
 == v2.3.15 ==
   * Patched : Everest Backup <= 2.3.13 - Unauthenticated Arbitrary Plugin Activation via 'page' and 'plugin' POST Parameters
 

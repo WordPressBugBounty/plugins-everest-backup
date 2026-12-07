@@ -5,7 +5,7 @@ Tags: backup, clone, migration, pcloud, migrate wordpress
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.15
+Stable tag: 2.3.16
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -142,6 +142,9 @@ PHP version: 7.4 or later
 MySQL: 5.6 or later
 
 == Changelog ==
+
+= 2.3.16 =
+* Security Fix: Resolved Cross-Site Scripting (XSS) vulnerability in history table (CVE-2026-125853).
 
 = 2.3.14 =
 * Security Fix: Resolved unauthenticated remote code execution vulnerability (CVE-2026-39802).

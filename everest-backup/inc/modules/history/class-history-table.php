@@ -112,7 +112,7 @@ class History_Table extends \WP_List_Table {
 
 		$tags_display_type = $this->get_tags_display_type();
 
-		$html = sprintf( '<a href="%1$s">%2$s</a>', add_query_arg( 'tags', ( 'included' === $tags_display_type ? 'excluded' : 'included' ) ), ucfirst( $tags_display_type ) );
+		$html = sprintf( '<a href="%1$s">%2$s</a>', add_query_arg( 'tags', ( 'included' === $tags_display_type ? 'excluded' : 'included' ) ), esc_html( ucfirst( $tags_display_type ) ) );
 
 		$columns = array(
 			'cb'       => '<input type="checkbox" />',
@@ -183,8 +183,7 @@ class History_Table extends \WP_List_Table {
 	 * @since 1.1.0
 	 */
 	private function get_tags_display_type() {
-		$get = everest_backup_get_submitted_data( 'get' );
-
+		$get     = everest_backup_get_submitted_data( 'get' );
 		$general = everest_backup_get_settings( 'general' );
 
 		$tags_display_type = ! empty( $general['tags_display_type'] ) ? $general['tags_display_type'] : 'included';
