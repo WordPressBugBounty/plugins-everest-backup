@@ -325,7 +325,12 @@ class Finder implements \IteratorAggregate, \Countable
      *
      * Directories passed as argument must be relative to the ones defined with the `in()` method. For example:
      *
-     *     $finder->in(__DIR__)->exclude('ruby');
+     *     $finder->in(__DIR__)->exclude('ruby'); // excludes every directory named "ruby" at any depth
+     *
+     * By prefixing a directory with `/`, the exclusion applies only at the root of the search path:
+     *
+     *     $finder->in(__DIR__)->exclude('/ruby');    // excludes only __DIR__/ruby
+     *     $finder->in(__DIR__)->exclude('/foo/bar'); // excludes only __DIR__/foo/bar
      *
      * @param string|array $dirs A directory path or an array of directories
      *
@@ -773,6 +778,13 @@ class Finder implements \IteratorAggregate, \Countable
             $notPaths[] = '#(^|/)\..+(/|$)#';
         }
 
+        $vcsIgnoredFilter = null;
+
+        if (static::IGNORE_VCS_IGNORED_FILES === (static::IGNORE_VCS_IGNORED_FILES & $this->ignore)) {
+            // Paths inside an ignored directory are ignored too, so ignored directories are not traversed
+            $exclude[] = $vcsIgnoredFilter = (new Iterator\VcsIgnoredFilterIterator(new \EmptyIterator(), $dir))->acceptFile(...);
+        }
+
         $minDepth = 0;
         $maxDepth = \PHP_INT_MAX;
 
@@ -845,8 +857,8 @@ class Finder implements \IteratorAggregate, \Countable
             $iterator = new Iterator\PathFilterIterator($iterator, $this->paths, $notPaths);
         }
 
-        if (static::IGNORE_VCS_IGNORED_FILES === (static::IGNORE_VCS_IGNORED_FILES & $this->ignore)) {
-            $iterator = new Iterator\VcsIgnoredFilterIterator($iterator, $dir);
+        if (null !== $vcsIgnoredFilter) {
+            $iterator = new CustomFilterIterator($iterator, [$vcsIgnoredFilter]);
         }
 
         return $iterator;

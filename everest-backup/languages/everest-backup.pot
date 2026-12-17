@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26 08:24+0000\n"
+"POT-Creation-Date: 2026-12-16 03:52+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -54,285 +54,293 @@ msgstr ""
 msgid "backup/restore process is running."
 msgstr ""
 
-#: ../inc/functions.php:733
+#: ../inc/functions.php:739
 msgid "Disk free space function is disabled by hosting."
 msgstr ""
 
-#: ../inc/functions.php:734
+#: ../inc/functions.php:740
 msgid "Using dummy file to check free space (it can take some time)."
 msgstr ""
 
-#: ../inc/functions.php:831
+#: ../inc/functions.php:837
 msgid "You do not have permission to activate plugins."
 msgstr ""
 
-#: ../inc/functions.php:837
+#: ../inc/functions.php:843
 msgid "Invalid Everest Backup addon."
 msgstr ""
 
 #. translators: %s is the memory used value.
-#: ../inc/functions.php:1409
+#: ../inc/functions.php:1415
 msgid "Memory used: %s"
 msgstr ""
 
-#: ../inc/functions.php:1582
+#: ../inc/functions.php:1588
 msgid "Hourly ( PRO )"
 msgstr ""
 
-#: ../inc/functions.php:1586
+#: ../inc/functions.php:1592
 msgid "Daily ( PRO )"
 msgstr ""
 
-#: ../inc/functions.php:1590
+#: ../inc/functions.php:1596
 msgid "Weekly ( PRO )"
 msgstr ""
 
-#: ../inc/functions.php:1594
+#: ../inc/functions.php:1600
 msgid "Monthly"
 msgstr ""
 
-#: ../inc/functions.php:1598
+#: ../inc/functions.php:1604
 msgid "Yearly"
 msgstr ""
 
-#: ../inc/functions.php:1615
+#: ../inc/functions.php:1621
 msgid "Local Web Server"
 msgstr ""
 
-#: ../inc/functions.php:1616
+#: ../inc/functions.php:1622
 msgid "Save the backup package locally on your host server."
 msgstr ""
 
-#: ../inc/functions.php:1717
+#: ../inc/functions.php:1723
 msgid "Database (Sql)"
 msgstr ""
 
-#: ../inc/functions.php:1718
+#: ../inc/functions.php:1724
 msgid "Ignore database"
 msgstr ""
 
-#: ../inc/functions.php:1722
+#: ../inc/functions.php:1728
 msgid "Plugins (Files)"
 msgstr ""
 
-#: ../inc/functions.php:1723
+#: ../inc/functions.php:1729
 msgid "Ignore plugins"
 msgstr ""
 
-#: ../inc/functions.php:1727
+#: ../inc/functions.php:1733
 msgid "Themes (Files)"
 msgstr ""
 
-#: ../inc/functions.php:1728
+#: ../inc/functions.php:1734
 msgid "Ignore themes"
 msgstr ""
 
-#: ../inc/functions.php:1732
+#: ../inc/functions.php:1738
 msgid "Media (Files)"
 msgstr ""
 
-#: ../inc/functions.php:1733
+#: ../inc/functions.php:1739
 msgid "Ignore media"
 msgstr ""
 
-#: ../inc/functions.php:1737
+#: ../inc/functions.php:1743
 msgid "Others (Files)"
 msgstr ""
 
-#: ../inc/functions.php:1738
+#: ../inc/functions.php:1744
 msgid "Ignore other files and folders from wp-content folder"
 msgstr ""
 
-#: ../inc/functions.php:1788, ../inc/classes/class-admin-menu.php:372, ../inc/classes/class-admin-menu.php:373, ../inc/modules/tabs/class-settings-tab.php:78
+#: ../inc/functions.php:1794, ../inc/classes/class-admin-menu.php:381, ../inc/classes/class-admin-menu.php:382, ../inc/modules/tabs/class-settings-tab.php:78
 msgid "Debug"
 msgstr ""
 
-#: ../inc/functions.php:1789, ../inc/views/backup.php:53
+#: ../inc/functions.php:1795, ../inc/views/backup.php:53
 msgid "Abort"
 msgstr ""
 
-#: ../inc/functions.php:1790, ../inc/classes/class-admin-menu.php:188, ../inc/classes/class-admin-menu.php:214, ../inc/classes/class-admin-menu.php:215, ../inc/views/backup/schedule-backup.php:87, ../inc/views/backup/schedule-backup.php:172
+#: ../inc/functions.php:1796, ../inc/classes/class-admin-menu.php:197, ../inc/classes/class-admin-menu.php:223, ../inc/classes/class-admin-menu.php:224, ../inc/views/backup/schedule-backup.php:90, ../inc/views/backup/schedule-backup.php:175
 msgid "Backup"
 msgstr ""
 
-#: ../inc/functions.php:1791, ../inc/views/restore.php:255, ../inc/views/restore.php:210, ../inc/modules/history/class-history-table.php:528, ../inc/modules/history/class-history-table.php:520, ../inc/modules/history/class-history-table.php:512
+#: ../inc/functions.php:1797, ../inc/views/restore.php:255, ../inc/views/restore.php:210, ../inc/modules/history/class-history-table.php:528, ../inc/modules/history/class-history-table.php:520, ../inc/modules/history/class-history-table.php:512
 msgid "Rollback"
 msgstr ""
 
-#: ../inc/functions.php:1792, ../inc/classes/class-admin-menu.php:222, ../inc/classes/class-admin-menu.php:223
+#: ../inc/functions.php:1798, ../inc/classes/class-admin-menu.php:231, ../inc/classes/class-admin-menu.php:232
 msgid "Restore"
 msgstr ""
 
-#: ../inc/functions.php:1793, ../inc/classes/class-admin-menu.php:330, ../inc/classes/class-admin-menu.php:331, ../inc/modules/tabs/class-migration-clone-tab.php:63, ../inc/views/migration-clone/clone.php:110
+#: ../inc/functions.php:1799, ../inc/classes/class-admin-menu.php:339, ../inc/classes/class-admin-menu.php:340, ../inc/modules/tabs/class-migration-clone-tab.php:63, ../inc/views/migration-clone/clone.php:110
 msgid "Clone"
 msgstr ""
 
-#: ../inc/functions.php:1794, ../inc/classes/class-admin-menu.php:288, ../inc/classes/class-admin-menu.php:289, ../inc/modules/tabs/class-backup-tab.php:64
+#: ../inc/functions.php:1800, ../inc/classes/class-admin-menu.php:297, ../inc/classes/class-admin-menu.php:298, ../inc/modules/tabs/class-backup-tab.php:64
 msgid "Schedule Backup"
 msgstr ""
 
-#: ../inc/functions.php:1795
+#: ../inc/functions.php:1801
 msgid "Schedule Increment"
 msgstr ""
 
-#: ../inc/functions.php:1796
+#: ../inc/functions.php:1802
 msgid "Upload to Cloud"
 msgstr ""
 
 #. translators: action
-#: ../inc/functions.php:2194
+#: ../inc/functions.php:2200
 msgid "Nonce verification failed. Action: \"%s\""
 msgstr ""
 
-#: ../inc/functions.php:2200
+#: ../inc/functions.php:2214
 msgid "Permission denied."
 msgstr ""
 
-#: ../inc/functions.php:2216
+#: ../inc/functions.php:2231
 msgid "Invalid action provided."
 msgstr ""
 
 #. translators: expected action and received
-#: ../inc/functions.php:2220
+#: ../inc/functions.php:2235
 msgid "Expected action: %1$s Received: %2$s"
 msgstr ""
 
-#: ../inc/functions.php:2789
+#: ../inc/functions.php:2804
 msgid "--- Select ---"
 msgstr ""
 
-#: ../inc/functions.php:2912, ../inc/views/backup/schedule-backup.php:41
+#: ../inc/functions.php:2927, ../inc/views/backup/schedule-backup.php:41
 msgid "Enable"
 msgstr ""
 
-#: ../inc/functions.php:2913
+#: ../inc/functions.php:2928
 msgid "Disable"
 msgstr ""
 
-#: ../inc/functions.php:3321
+#: ../inc/functions.php:3336
 msgid "Could not write tables to config file."
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:189
+#: ../inc/classes/class-admin-menu.php:67
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: ../inc/classes/class-admin-menu.php:72, ../inc/classes/class-everest-backup.php:661
+msgid "Security check failed."
+msgstr ""
+
+#: ../inc/classes/class-admin-menu.php:198
 msgid "Everest Backup"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:230, ../inc/classes/class-admin-menu.php:231
+#: ../inc/classes/class-admin-menu.php:239, ../inc/classes/class-admin-menu.php:240
 msgid "Migration / Clone"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:238, ../inc/modules/email/class-email-logs.php:120
+#: ../inc/classes/class-admin-menu.php:247, ../inc/modules/email/class-email-logs.php:120
 msgid "Backup History"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:239
+#: ../inc/classes/class-admin-menu.php:248
 msgid "History"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:246, ../inc/classes/class-admin-menu.php:247, ../inc/modules/logs/class-logs-table.php:99
+#: ../inc/classes/class-admin-menu.php:255, ../inc/classes/class-admin-menu.php:256, ../inc/modules/logs/class-logs-table.php:99
 msgid "Logs"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:254, ../inc/classes/class-admin-menu.php:255
+#: ../inc/classes/class-admin-menu.php:263, ../inc/classes/class-admin-menu.php:264
 msgid "Settings"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:262, ../inc/classes/class-admin-menu.php:263, ../inc/classes/class-everest-backup.php:1037
+#: ../inc/classes/class-admin-menu.php:271, ../inc/classes/class-admin-menu.php:272, ../inc/classes/class-everest-backup.php:1037
 msgid "Addons"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:278, ../inc/classes/class-admin-menu.php:279, ../inc/modules/tabs/class-backup-tab.php:59
+#: ../inc/classes/class-admin-menu.php:287, ../inc/classes/class-admin-menu.php:288, ../inc/modules/tabs/class-backup-tab.php:59
 msgid "Manual Backup"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:299, ../inc/classes/class-admin-menu.php:300, ../inc/modules/tabs/class-restore-tab.php:61
+#: ../inc/classes/class-admin-menu.php:308, ../inc/classes/class-admin-menu.php:309, ../inc/modules/tabs/class-restore-tab.php:61
 msgid "Upload File"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:309, ../inc/classes/class-admin-menu.php:310, ../inc/modules/tabs/class-restore-tab.php:66
+#: ../inc/classes/class-admin-menu.php:318, ../inc/classes/class-admin-menu.php:319, ../inc/modules/tabs/class-restore-tab.php:66
 msgid "Available Files"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:320, ../inc/classes/class-admin-menu.php:321, ../inc/modules/tabs/class-migration-clone-tab.php:58
+#: ../inc/classes/class-admin-menu.php:329, ../inc/classes/class-admin-menu.php:330, ../inc/modules/tabs/class-migration-clone-tab.php:58
 msgid "Migration"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:341, ../inc/classes/class-admin-menu.php:342, ../inc/modules/tabs/class-settings-tab.php:60
+#: ../inc/classes/class-admin-menu.php:350, ../inc/classes/class-admin-menu.php:351, ../inc/modules/tabs/class-settings-tab.php:60
 msgid "General"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:351, ../inc/classes/class-admin-menu.php:352, ../inc/modules/tabs/class-settings-tab.php:65
+#: ../inc/classes/class-admin-menu.php:360, ../inc/classes/class-admin-menu.php:361, ../inc/modules/tabs/class-settings-tab.php:65
 msgid "Cloud"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:361, ../inc/classes/class-admin-menu.php:362, ../inc/modules/tabs/class-settings-tab.php:70, ../inc/views/migration-clone/clone.php:78
+#: ../inc/classes/class-admin-menu.php:370, ../inc/classes/class-admin-menu.php:371, ../inc/modules/tabs/class-settings-tab.php:70, ../inc/views/migration-clone/clone.php:78
 msgid "Information"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:390
+#: ../inc/classes/class-admin-menu.php:399
 msgid "Changelogs &#127882;"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:391, ../inc/views/template-parts/header.php:78
+#: ../inc/classes/class-admin-menu.php:400, ../inc/views/template-parts/header.php:78
 msgid "Changelogs"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:402
+#: ../inc/classes/class-admin-menu.php:411
 msgid "Upgrade To Pro"
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:403
+#: ../inc/classes/class-admin-menu.php:412
 msgid "UPGRADE TO PRO"
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:419
+#: ../inc/classes/class-ajax.php:435
 msgid "Clone failed because package download url is missing."
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:424
+#: ../inc/classes/class-ajax.php:440
 msgid "Downloading the file from the host site."
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:432
+#: ../inc/classes/class-ajax.php:448
 msgid "Failed to download the file from the host site."
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:437
+#: ../inc/classes/class-ajax.php:453
 msgid "File downloaded successfully."
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:453, ../inc/classes/class-ajax.php:499, ../inc/classes/class-ajax.php:541, ../inc/classes/class-ajax.php:587
+#: ../inc/classes/class-ajax.php:469, ../inc/classes/class-ajax.php:515, ../inc/classes/class-ajax.php:557, ../inc/classes/class-ajax.php:603
 msgid "Current user does not have permission to upload files."
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:469, ../inc/classes/class-ajax.php:463
+#: ../inc/classes/class-ajax.php:485, ../inc/classes/class-ajax.php:479
 msgid "The current uploaded file seems to be tampered with."
 msgstr ""
 
 #. translators: %s is the restore start time.
-#: ../inc/classes/class-ajax.php:610
+#: ../inc/classes/class-ajax.php:626
 msgid "Restore started at: %s"
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:617
+#: ../inc/classes/class-ajax.php:633
 msgid "Extracting package"
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:639
+#: ../inc/classes/class-ajax.php:655
 msgid "Cleaning remaining extracted files"
 msgstr ""
 
 #. translators: %s is the restore completed time.
-#: ../inc/classes/class-ajax.php:647
+#: ../inc/classes/class-ajax.php:663
 msgid "Restore completed at: %s"
 msgstr ""
 
 #. translators: %s is the total restore time.
-#: ../inc/classes/class-ajax.php:650
+#: ../inc/classes/class-ajax.php:666
 msgid "Total time: %s"
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:652, ../inc/core/import/class-wrapup.php:321
+#: ../inc/classes/class-ajax.php:668, ../inc/core/import/class-wrapup.php:321
 msgid "Restore completed."
 msgstr ""
 
@@ -479,10 +487,6 @@ msgstr ""
 msgid "Everest Backup process that was running since %1$s has been forcefully aborted by: %2$s"
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:661
-msgid "Security check failed."
-msgstr ""
-
 #: ../inc/classes/class-everest-backup.php:666
 msgid "Plugin slug empty."
 msgstr ""
@@ -604,11 +608,11 @@ msgstr ""
 msgid "View Logs"
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1105
+#: ../inc/classes/class-everest-backup.php:1108
 msgid "Warning!"
 msgstr ""
 
-#: ../inc/classes/class-everest-backup.php:1106, ../inc/views/template-parts/modal.php:103
+#: ../inc/classes/class-everest-backup.php:1109, ../inc/views/template-parts/modal.php:103
 msgid "Everest Backup requires these functions to work: %s <br>Please contact your host to enable the mentioned functions."
 msgstr ""
 
@@ -681,11 +685,11 @@ msgstr ""
 msgid "Waiting for response"
 msgstr ""
 
-#: ../inc/classes/class-server-information.php:68, ../inc/views/backup/manual-backup.php:130, ../inc/views/backup/schedule-backup.php:159, ../inc/views/backup/schedule-backup.php:269, ../inc/views/settings/general.php:111, ../inc/views/settings/general.php:160, ../inc/views/settings/general.php:176
+#: ../inc/classes/class-server-information.php:68, ../inc/views/backup/manual-backup.php:130, ../inc/views/backup/schedule-backup.php:162, ../inc/views/backup/schedule-backup.php:272, ../inc/views/settings/general.php:111, ../inc/views/settings/general.php:160, ../inc/views/settings/general.php:176
 msgid "Yes"
 msgstr ""
 
-#: ../inc/classes/class-server-information.php:68, ../inc/views/backup/manual-backup.php:131, ../inc/views/backup/schedule-backup.php:160, ../inc/views/backup/schedule-backup.php:270, ../inc/views/settings/general.php:142, ../inc/views/settings/general.php:112, ../inc/views/settings/general.php:161, ../inc/views/settings/general.php:177
+#: ../inc/classes/class-server-information.php:68, ../inc/views/backup/manual-backup.php:131, ../inc/views/backup/schedule-backup.php:163, ../inc/views/backup/schedule-backup.php:273, ../inc/views/settings/general.php:142, ../inc/views/settings/general.php:112, ../inc/views/settings/general.php:161, ../inc/views/settings/general.php:177
 msgid "No"
 msgstr ""
 
@@ -797,6 +801,10 @@ msgstr ""
 msgid "View JSON"
 msgstr ""
 
+#: ../inc/core/class-export.php:85
+msgid "Invalid export step."
+msgstr ""
+
 #: ../inc/core/class-init.php:136
 msgid "Unauthorized. You must be logged in as an administrator to perform this action."
 msgstr ""
@@ -810,7 +818,7 @@ msgstr ""
 msgid "Process aborted."
 msgstr ""
 
-#: ../inc/views/backup.php:32, ../inc/views/migration-clone.php:53, ../inc/views/restore.php:67, ../inc/views/template-parts/proc-lock-info.php:105
+#: ../inc/views/backup.php:32, ../inc/views/migration-clone.php:53, ../inc/views/restore.php:67, ../inc/views/template-parts/proc-lock-info.php:109
 msgid "Click to view details"
 msgstr ""
 
@@ -1125,47 +1133,51 @@ msgstr ""
 msgid "Themes listed. Total files: %1$s [ %2$s ]"
 msgstr ""
 
-#: ../inc/core/export/class-wrapup.php:136
+#: ../inc/core/export/class-wrapup.php:192
 msgid "Wrapping things up"
 msgstr ""
 
-#: ../inc/core/export/class-wrapup.php:145
+#: ../inc/core/export/class-wrapup.php:201
 msgid "Files list not found, aborting backup."
 msgstr ""
 
-#: ../inc/core/export/class-wrapup.php:158
+#: ../inc/core/export/class-wrapup.php:214
 msgid "Checking available space"
 msgstr ""
 
-#: ../inc/core/export/class-wrapup.php:166
+#: ../inc/core/export/class-wrapup.php:222
 msgid "Required space not available, aborting backup."
 msgstr ""
 
-#: ../inc/core/export/class-wrapup.php:176
+#: ../inc/core/export/class-wrapup.php:232
 msgid "Space available, archiving files"
 msgstr ""
 
+#: ../inc/core/export/class-wrapup.php:290
+msgid "Invalid file path in export subtask, aborting backup."
+msgstr ""
+
 #. translators: number of archived files
-#: ../inc/core/export/class-wrapup.php:249
+#: ../inc/core/export/class-wrapup.php:310
 msgid "Archiving files: %d%% completed"
 msgstr ""
 
 #. translators: archived count and total
-#: ../inc/core/export/class-wrapup.php:253
+#: ../inc/core/export/class-wrapup.php:314
 msgid "Archived: %1$s out of %2$s"
 msgstr ""
 
 #. translators: time elapsed
-#: ../inc/core/export/class-wrapup.php:381
+#: ../inc/core/export/class-wrapup.php:449
 msgid "Time elapsed: %s"
 msgstr ""
 
 #. translators: file size
-#: ../inc/core/export/class-wrapup.php:384
+#: ../inc/core/export/class-wrapup.php:452
 msgid "File size: %s"
 msgstr ""
 
-#: ../inc/core/export/class-wrapup.php:408
+#: ../inc/core/export/class-wrapup.php:476
 msgid "Backup completed"
 msgstr ""
 
@@ -1503,7 +1515,7 @@ msgstr ""
 msgid "Backup file corrupted/incomplete"
 msgstr ""
 
-#: ../inc/modules/history/class-history-table.php:620, ../inc/views/backup/manual-backup.php:62, ../inc/views/backup/schedule-backup.php:327, ../inc/views/settings/general.php:62
+#: ../inc/modules/history/class-history-table.php:620, ../inc/views/backup/manual-backup.php:62, ../inc/views/backup/schedule-backup.php:330, ../inc/views/settings/general.php:62
 msgid "Included"
 msgstr ""
 
@@ -1691,11 +1703,11 @@ msgstr ""
 msgid "Exclude Modules"
 msgstr ""
 
-#: ../inc/views/backup/manual-backup.php:27, ../inc/views/backup/schedule-backup.php:300
+#: ../inc/views/backup/manual-backup.php:27, ../inc/views/backup/schedule-backup.php:303
 msgid "Unchecked modules will be ignored during the backup."
 msgstr ""
 
-#: ../inc/views/backup/manual-backup.php:63, ../inc/views/backup/schedule-backup.php:328
+#: ../inc/views/backup/manual-backup.php:63, ../inc/views/backup/schedule-backup.php:331
 msgid "Ignored"
 msgstr ""
 
@@ -1715,19 +1727,19 @@ msgstr ""
 msgid "Custom name tag"
 msgstr ""
 
-#: ../inc/views/backup/manual-backup.php:106, ../inc/views/backup/schedule-backup.php:283
+#: ../inc/views/backup/manual-backup.php:106, ../inc/views/backup/schedule-backup.php:286
 msgid "Set custom name tag for backup file. Your custom name tag will be displayed as: \"ebwp-CUSTOM-NAME-TAG-xxxx-xxxx.ebwp\""
 msgstr ""
 
-#: ../inc/views/backup/manual-backup.php:111, ../inc/views/backup/schedule-backup.php:289
+#: ../inc/views/backup/manual-backup.php:111, ../inc/views/backup/schedule-backup.php:292
 msgid "( Optional )"
 msgstr ""
 
-#: ../inc/views/backup/manual-backup.php:119, ../inc/views/backup/schedule-backup.php:257
+#: ../inc/views/backup/manual-backup.php:119, ../inc/views/backup/schedule-backup.php:260
 msgid "Delete from Local Web Server"
 msgstr ""
 
-#: ../inc/views/backup/manual-backup.php:121, ../inc/views/backup/schedule-backup.php:258
+#: ../inc/views/backup/manual-backup.php:121, ../inc/views/backup/schedule-backup.php:261
 msgid "Delete the backup file from the server after uploading the file to the cloud."
 msgstr ""
 
@@ -1743,63 +1755,63 @@ msgstr ""
 msgid "Enable/Disable schedule backup."
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:84
+#: ../inc/views/backup/schedule-backup.php:87
 msgid "Schedule Cycle"
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:109, ../inc/views/backup/schedule-backup.php:194
+#: ../inc/views/backup/schedule-backup.php:112, ../inc/views/backup/schedule-backup.php:197
 msgid "at"
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:115
+#: ../inc/views/backup/schedule-backup.php:118
 msgid "Server Time:"
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:120, ../inc/views/backup/schedule-backup.php:198
+#: ../inc/views/backup/schedule-backup.php:123, ../inc/views/backup/schedule-backup.php:201
 msgid "Next Backup In:"
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:125
+#: ../inc/views/backup/schedule-backup.php:128
 msgid "Save To"
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:128
+#: ../inc/views/backup/schedule-backup.php:131
 msgid "Save backup file to"
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:137
+#: ../inc/views/backup/schedule-backup.php:140
 msgid "after schedule backup is completed."
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:146
+#: ../inc/views/backup/schedule-backup.php:149
 msgid "Set Incremental Backup"
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:147
+#: ../inc/views/backup/schedule-backup.php:150
 msgid "Please refer to documentation for more info on incremental backups."
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:169
+#: ../inc/views/backup/schedule-backup.php:172
 msgid "Increment Cycle"
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:282
+#: ../inc/views/backup/schedule-backup.php:285
 msgid "Custom Name Tag"
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:295
+#: ../inc/views/backup/schedule-backup.php:298
 msgid "Exclude"
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:349
+#: ../inc/views/backup/schedule-backup.php:352
 msgid "Notify"
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:360
+#: ../inc/views/backup/schedule-backup.php:363
 msgid "Send me an email log after schedule backup is completed."
 msgstr ""
 
-#: ../inc/views/backup/schedule-backup.php:385, ../inc/views/settings/cloud.php:106, ../inc/views/settings/debug.php:75, ../inc/views/settings/general.php:215
+#: ../inc/views/backup/schedule-backup.php:388, ../inc/views/settings/cloud.php:106, ../inc/views/settings/debug.php:75, ../inc/views/settings/general.php:215
 msgid "Save Settings"
 msgstr ""
 
@@ -2096,53 +2108,53 @@ msgstr ""
 msgid "You'll share: Website URL, backup logs and your Email address to contact you back. No confidential will be shared."
 msgstr ""
 
-#: ../inc/views/template-parts/proc-lock-info.php:72
+#: ../inc/views/template-parts/proc-lock-info.php:76
 msgid "Everest Backup's process is running"
 msgstr ""
 
-#: ../inc/views/template-parts/proc-lock-info.php:70
+#: ../inc/views/template-parts/proc-lock-info.php:74
 msgid "Backup is being uploaded to cloud."
 msgstr ""
 
 #. translators: %1$s is Everest Backup plugin name, %2$s is process type, %3$s is time started and %4$s is time elapsed.
-#: ../inc/views/template-parts/proc-lock-info.php:93
+#: ../inc/views/template-parts/proc-lock-info.php:97
 msgid "%1$s is performing %2$s since %3$s"
 msgstr ""
 
-#: ../inc/views/template-parts/proc-lock-info.php:85
+#: ../inc/views/template-parts/proc-lock-info.php:89
 msgid "The user %1$s is performing %2$s since %3$s"
 msgstr ""
 
-#: ../inc/views/template-parts/proc-lock-info.php:125
+#: ../inc/views/template-parts/proc-lock-info.php:129
 msgid "Force Abort"
 msgstr ""
 
-#: ../inc/views/template-parts/proc-lock-info.php:167
+#: ../inc/views/template-parts/proc-lock-info.php:171
 msgid "Everest Backup's process completed"
 msgstr ""
 
-#: ../inc/views/template-parts/proc-lock-info.php:177
+#: ../inc/views/template-parts/proc-lock-info.php:181
 msgid "Everest Backup: Process Completed. Reload Now?"
 msgstr ""
 
-#: ../inc/views/template-parts/proc-lock-info.php:188
+#: ../inc/views/template-parts/proc-lock-info.php:192
 msgid "Everest Backup's process Error"
 msgstr ""
 
-#: ../inc/views/template-parts/proc-lock-info.php:270
+#: ../inc/views/template-parts/proc-lock-info.php:274
 msgid "Failed to reconnect 5 times. Try reloading..."
 msgstr ""
 
-#: ../inc/views/template-parts/proc-lock-info.php:273
+#: ../inc/views/template-parts/proc-lock-info.php:277
 msgid "Lost connection with server. Reconnecting..."
 msgstr ""
 
 #. translators: %s is replaced with "Abort"
-#: ../inc/views/template-parts/proc-lock-info.php:287
+#: ../inc/views/template-parts/proc-lock-info.php:291
 msgid "Please type `%s` to abort the process."
 msgstr ""
 
-#: ../inc/views/template-parts/proc-lock-info.php:296
+#: ../inc/views/template-parts/proc-lock-info.php:300
 msgid "Prompt did not match."
 msgstr ""
 

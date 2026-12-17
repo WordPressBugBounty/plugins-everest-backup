@@ -337,14 +337,18 @@ class Cron_Actions {
 			return;
 		}
 
-		if ( isset( $params['status'] ) && ( 'done' === $params['status'] ) ) {
+		if ( isset( $params['status'] ) && in_array( $params['status'], array( 'done', 'error' ), true ) ) {
 			delete_transient( 'everest_backup_doing_scheduled_backup' );
-			everest_backup_send_success();
+			delete_option( 'everest_backup_ajax_manual_nonce' );
+			if ( 'done' === $params['status'] ) {
+				everest_backup_send_success();
+			}
 			return;
 		}
 
 		if ( isset( $params['task'] ) && ( 'cloud' === $params['task'] ) ) {
 			delete_transient( 'everest_backup_doing_scheduled_backup' );
+			delete_option( 'everest_backup_ajax_manual_nonce' );
 			return;
 		}
 

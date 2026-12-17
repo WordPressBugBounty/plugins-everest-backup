@@ -119,6 +119,62 @@ class Wrapup {
 	}
 
 	/**
+	 * Verify that a file path is explicitly listed in the server-generated export list.
+	 *
+	 * @param string $filepath Candidate file path.
+	 * @param string $listpath Path to ebwp-files.ebwplist.
+	 * @return bool
+	 */
+	private static function is_file_in_export_list( $filepath, $listpath ) {
+		if ( ! is_string( $filepath ) || '' === $filepath || false !== strpos( $filepath, "\0" ) ) {
+			return false;
+		}
+
+		if ( ! is_string( $listpath ) || '' === $listpath || ! file_exists( $listpath ) ) {
+			return false;
+		}
+
+		$normalized_target = wp_normalize_path( trim( $filepath ) );
+		$real_target       = realpath( $filepath );
+		$real_target       = $real_target ? wp_normalize_path( $real_target ) : '';
+
+		$list_handle = fopen( $listpath, 'r' ); // @phpcs:ignore
+		if ( ! is_resource( $list_handle ) ) {
+			return false;
+		}
+
+		$found = false;
+		while ( ! feof( $list_handle ) ) {
+			$entry = fgets( $list_handle );
+			if ( false === $entry ) {
+				continue;
+			}
+
+			$entry = trim( $entry );
+			if ( '' === $entry ) {
+				continue;
+			}
+
+			$normalized_entry = wp_normalize_path( $entry );
+			if ( $normalized_entry === $normalized_target ) {
+				$found = true;
+				break;
+			}
+
+			if ( $real_target ) {
+				$real_entry = realpath( $entry );
+				if ( $real_entry && wp_normalize_path( $real_entry ) === $real_target ) {
+					$found = true;
+					break;
+				}
+			}
+		}
+
+		fclose( $list_handle ); // @phpcs:ignore
+		return $found;
+	}
+
+	/**
 	 * Run.
 	 *
 	 * @throws \Exception File not found exception.
@@ -230,6 +286,11 @@ class Wrapup {
 							continue;
 						}
 					} else {
+						if ( empty( $subtask['c_f'] ) || ! self::is_file_in_export_list( $subtask['c_f'], $listpath ) ) {
+							Logs::error( esc_html__( 'Invalid file path in export subtask, aborting backup.', 'everest-backup' ) );
+							everest_backup_send_error();
+							return;
+						}
 						$filepath = $subtask['c_f'];
 					}
 
@@ -308,6 +369,7 @@ class Wrapup {
 					fseek( $handle, absint( $subtask['ftell'] ) );
 				}
 				while ( ! feof( $handle ) ) {
+					$filepath = '';
 					if ( empty( $subtask['c_f'] ) && empty( $subtask['c_ftell'] ) ) {
 						$line = fgets( $handle );
 
@@ -320,6 +382,12 @@ class Wrapup {
 						if ( 'ebwp' === pathinfo( $line, PATHINFO_EXTENSION ) ) {
 							continue;
 						}
+					} elseif ( ! empty( $subtask['c_f'] ) && self::is_file_in_export_list( $subtask['c_f'], $removelistpath ) ) {
+						$filepath = $subtask['c_f'];
+					}
+
+					if ( '' === $filepath ) {
+						continue;
 					}
 
 					$file_write_return = $archiver->add_remove_file( $filepath, $subtask, $encode );

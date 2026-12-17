@@ -60,7 +60,10 @@ $incremental_enabled = isset( $everest_backup_settings['schedule_backup']['set_i
 					<?php
 					$get                            = everest_backup_get_submitted_data( 'get' );
 					$get['manual_scheduled_backup'] = 'run';
-					$current_url                    = admin_url( sprintf( 'admin.php?%s', http_build_query( $get ) ) );
+					$current_url                    = wp_nonce_url(
+						admin_url( sprintf( 'admin.php?%s', http_build_query( $get ) ) ),
+						'everest_backup_manual_scheduled_backup'
+					);
 					echo '<a class="everest_bs_manual_backup" href="' . esc_url( $current_url ) . '">Create Scheduled Backup Now</a>';
 					?>
 					</td>

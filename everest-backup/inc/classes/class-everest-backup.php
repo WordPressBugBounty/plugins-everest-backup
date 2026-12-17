@@ -1096,6 +1096,9 @@ if ( ! class_exists( 'Everest_Backup' ) ) {
 		 * @return void
 		 */
 		public function print_admin_notices() {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				return;
+			}
 
 			$disabled_functions = everest_backup_is_required_functions_enabled();
 

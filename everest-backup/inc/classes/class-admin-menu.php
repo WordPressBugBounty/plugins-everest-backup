@@ -63,11 +63,20 @@ class Admin_Menu {
 	private static function maybe_manual_run_scheduled_backup() {
 		$get = everest_backup_get_submitted_data( 'get' );
 		if ( isset( $get['page'] ) && ( 'everest-backup-export' === $get['page'] ) && isset( $get['manual_scheduled_backup'] ) && ( 'run' === $get['manual_scheduled_backup'] ) ) {
+			if ( ! current_user_can( 'manage_options' ) ) {
+				wp_die( esc_html__( 'You do not have permission to perform this action.', 'everest-backup' ), 403 );
+			}
+
+			$nonce = isset( $get['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $get['_wpnonce'] ) ) : '';
+			if ( ! wp_verify_nonce( $nonce, 'everest_backup_manual_scheduled_backup' ) ) {
+				wp_die( esc_html__( 'Security check failed.', 'everest-backup' ), 403 );
+			}
+
 			include_once EVEREST_BACKUP_PATH . 'inc/modules/cron/class-cron-actions.php';
 			$cron_actions = new Cron_Actions();
 			$cron_actions->schedule_backup( true );
-			unset( $get['manual_scheduled_backup'] );
-			wp_redirect( admin_url( sprintf( 'admin.php?%s', http_build_query( $get ) ) ) );
+			unset( $get['manual_scheduled_backup'], $get['_wpnonce'] );
+			wp_safe_redirect( admin_url( sprintf( 'admin.php?%s', http_build_query( $get ) ) ) );
 			exit();
 		}
 	}

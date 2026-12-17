@@ -64,15 +64,66 @@ class Archiver {
 		return true;
 	}
 
+	/**
+	 * Validate that a source file is inside approved WordPress/plugin directories.
+	 *
+	 * @param string $file Candidate source file path.
+	 * @return bool
+	 */
+	public function is_allowed_source_file( $file ) {
+		if ( ! is_string( $file ) || '' === $file || false !== strpos( $file, "\0" ) ) {
+			return false;
+		}
+
+		$real_file = realpath( $file );
+		if ( false === $real_file || ! is_file( $real_file ) || ! is_readable( $real_file ) ) {
+			return false;
+		}
+
+		$normalized_real_file = wp_normalize_path( $real_file );
+
+		$candidate_bases = array();
+		if ( defined( 'WP_CONTENT_DIR' ) ) {
+			$candidate_bases[] = WP_CONTENT_DIR;
+		}
+		if ( defined( 'WP_PLUGIN_DIR' ) ) {
+			$candidate_bases[] = WP_PLUGIN_DIR;
+		}
+		if ( function_exists( 'get_theme_root' ) ) {
+			$candidate_bases[] = get_theme_root();
+		}
+		if ( function_exists( 'everest_backup_get_uploads_dir' ) ) {
+			$candidate_bases[] = everest_backup_get_uploads_dir();
+		}
+		if ( defined( 'EVEREST_BACKUP_TEMP_DIR_PATH' ) ) {
+			$candidate_bases[] = EVEREST_BACKUP_TEMP_DIR_PATH;
+		}
+
+		foreach ( $candidate_bases as $base ) {
+			if ( ! is_string( $base ) || '' === $base ) {
+				continue;
+			}
+			$real_base = realpath( $base );
+			if ( false === $real_base ) {
+				continue;
+			}
+			if ( 0 === strpos( $normalized_real_file, trailingslashit( wp_normalize_path( $real_base ) ) ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	public function add_file( $file, $subtask = array() ) {
 
 		$timestart = time();
 
-		$file = wp_normalize_path( $file );
-
-		if ( ! is_file( $file ) || ! is_readable( $file ) ) {
+		if ( ! $this->is_allowed_source_file( $file ) ) {
 			return false;
 		}
+
+		$file = wp_normalize_path( $file );
 
 		$path = $this->get_entryname( $file );
 

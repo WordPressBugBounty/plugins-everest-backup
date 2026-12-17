@@ -1,5 +1,18 @@
 == Changelog ==
 
+== v2.3.18 ==
+ * Security: Resolved PHP Object Injection vulnerability during database restore and migration.
+ * Security: Replaced regex-based serialized string-length rewriting with safe deserialization (`allowed_classes => false`) and recursive string replacement.
+ * Fix: Skipped search-and-replace processing on database `INSERT` queries when no replacements are configured.
+
+== v2.3.17 ==
+ * Security: Resolved arbitrary file download and privilege escalation vulnerability via `everest-backup/v1/schedule-backup` for low-privileged users.
+ * Security: Enforced `manage_options` capability and nonce verification on manual scheduled backup trigger (`manual_scheduled_backup=run`).
+ * Security: Restricted Everest Backup admin notices and `everest_backup_ajax_nonce` rendering to administrators (`manage_options`).
+ * Security: Hardened `Schedule_Backup_Controller` with `manage_options` permission checks and a random server-side loopback token (`X-Everest-Backup-Loopback-Token`).
+ * Security: Enforced server-side export state in `Export::init()`, validated `subtask.c_f` against `ebwp-files.ebwplist` in `Wrapup`, and added directory confinement in `Archiver_V2` and `Archiver`.
+ * Security: Restricted backup archive URL (`zipurl` / `migration_url`) exposure in `everest_process_status` to administrators while preserving restore polling.
+
 == v2.3.16 ==
  * Security: Resolved Cross-Site Scripting (XSS) vulnerability in history table (CVE-2026-125853).
 

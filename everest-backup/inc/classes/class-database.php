@@ -469,6 +469,166 @@ class Database {
 	}
 
 	/**
+	 * Check whether a find_replace map contains any effective replacements.
+	 *
+	 * @param array $find_replace Map of strings to find => replace.
+	 * @return bool
+	 */
+	protected function has_effective_find_replace( $find_replace ) {
+		if ( empty( $find_replace ) || ! is_array( $find_replace ) ) {
+			return false;
+		}
+
+		foreach ( $find_replace as $find => $replace ) {
+			if ( '' !== (string) $find && (string) $find !== (string) $replace ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Safely apply find/replace to an SQL INSERT query without regex-rewriting serialized lengths.
+	 *
+	 * @param string $query        SQL INSERT query.
+	 * @param array  $find_replace Map of strings to find => replace.
+	 * @return string
+	 */
+	protected function apply_find_replace_to_insert_query( $query, $find_replace ) {
+		if ( empty( $query ) || ! $this->has_effective_find_replace( $find_replace ) ) {
+			return $query;
+		}
+
+		$values_pos = stripos( $query, 'VALUES' );
+		if ( false === $values_pos ) {
+			return $query;
+		}
+
+		$out    = substr( $query, 0, $values_pos + 6 );
+		$cursor = $values_pos + 6;
+		$len    = strlen( $query );
+
+		while ( $cursor < $len ) {
+			$open = strpos( $query, "'", $cursor );
+			if ( false === $open ) {
+				$out .= substr( $query, $cursor );
+				break;
+			}
+
+			$out .= substr( $query, $cursor, $open - $cursor );
+
+			$search = $open + 1;
+			$close  = false;
+			while ( $search < $len ) {
+				$pos = strpos( $query, "'", $search );
+				if ( false === $pos ) {
+					break;
+				}
+
+				$bs = 0;
+				$i  = $pos - 1;
+				while ( $i > $open && '\\' === $query[ $i ] ) {
+					++$bs;
+					--$i;
+				}
+
+				if ( 0 === ( $bs % 2 ) ) {
+					$close = $pos;
+					break;
+				}
+
+				$search = $pos + 1;
+			}
+
+			if ( false === $close ) {
+				$out .= substr( $query, $open );
+				break;
+			}
+
+			$raw_escaped = substr( $query, $open + 1, $close - $open - 1 );
+			if ( '' === $raw_escaped ) {
+				$out .= "''";
+			} else {
+				$unescaped = $this->unescape_mysql( $raw_escaped );
+				$replaced  = $this->replace_in_value( $unescaped, $find_replace );
+
+				if ( $replaced === $unescaped ) {
+					$out .= "'" . $raw_escaped . "'";
+				} else {
+					$escaped = ( isset( $this->wpdb ) && ! empty( $this->wpdb->dbh ) )
+						? $this->escape_mysql( $replaced )
+						: $this->escape_mysql_legacy( $replaced );
+					$out    .= "'" . $escaped . "'";
+				}
+			}
+
+			$cursor = $close + 1;
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Safely search-and-replace inside a serialized or plain string value.
+	 *
+	 * @param string $unescaped    Unescaped column value.
+	 * @param array  $find_replace Map of strings to find => replace.
+	 * @return string
+	 */
+	protected function replace_in_value( $unescaped, $find_replace ) {
+		if ( ! is_string( $unescaped ) || '' === $unescaped ) {
+			return $unescaped;
+		}
+
+		if ( ! is_serialized( $unescaped ) ) {
+			return strtr( $unescaped, $find_replace );
+		}
+
+		if ( 'b:0;' === $unescaped ) {
+			return $unescaped;
+		}
+
+		// Disallow class instantiation during migration while preserving __PHP_Incomplete_Class on serialize().
+		$data = @unserialize( $unescaped, array( 'allowed_classes' => false ) ); // @phpcs:ignore
+
+		if ( false === $data ) {
+			return $unescaped;
+		}
+
+		$updated = $this->recursive_strtr( $data, $find_replace );
+
+		return serialize( $updated );
+	}
+
+	/**
+	 * Recursively apply strtr() to strings inside deserialized structures.
+	 *
+	 * @param mixed $data         Deserialized value.
+	 * @param array $find_replace Map of strings to find => replace.
+	 * @return mixed
+	 */
+	protected function recursive_strtr( $data, $find_replace ) {
+		if ( is_string( $data ) ) {
+			if ( is_serialized( $data ) ) {
+				return $this->replace_in_value( $data, $find_replace );
+			}
+			return strtr( $data, $find_replace );
+		}
+
+		if ( is_array( $data ) ) {
+			$result = array();
+			foreach ( $data as $key => $value ) {
+				$new_key            = is_string( $key ) ? strtr( $key, $find_replace ) : $key;
+				$result[ $new_key ] = $this->recursive_strtr( $value, $find_replace );
+			}
+			return $result;
+		}
+
+		return $data;
+	}
+
+	/**
 	 * Escape MySQL special characters
 	 *
 	 * @param  string $data Data to escape.

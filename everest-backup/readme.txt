@@ -3,9 +3,9 @@ Contributors: pkjha, everestthemes
 Plugin link: https://wpeverestbackup.com/
 Tags: backup, clone, migration, pcloud, migrate wordpress
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.16
+Stable tag: 2.3.18
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -142,6 +142,14 @@ PHP version: 7.4 or later
 MySQL: 5.6 or later
 
 == Changelog ==
+
+= 2.3.17 =
+* Security Fix: Resolved arbitrary file download and privilege escalation vulnerability via `everest-backup/v1/schedule-backup` for low-privileged users.
+* Security Enhancement: Enforced `manage_options` capability and nonce verification on manual scheduled backup trigger (`manual_scheduled_backup=run`).
+* Security Enhancement: Restricted Everest Backup admin notices and `everest_backup_ajax_nonce` rendering to administrators (`manage_options`).
+* Security Enhancement: Hardened `Schedule_Backup_Controller` with `manage_options` permission checks and a random server-side loopback token (`X-Everest-Backup-Loopback-Token`).
+* Security Enhancement: Enforced server-side export state in `Export::init()`, validated `subtask.c_f` against `ebwp-files.ebwplist` in `Wrapup`, and added directory confinement in `Archiver_V2` and `Archiver`.
+* Security Enhancement: Restricted backup archive URL (`zipurl` / `migration_url`) exposure in `everest_process_status` to administrators while preserving restore polling.
 
 = 2.3.16 =
 * Security Fix: Resolved Cross-Site Scripting (XSS) vulnerability in history table (CVE-2026-125853).

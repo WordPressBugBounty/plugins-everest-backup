@@ -127,6 +127,104 @@ class Archiver_V2 {
 	}
 
 	/**
+	 * Cached export file list lookup keyed by list path and mtime.
+	 *
+	 * @var array
+	 */
+	private $export_list_cache = array();
+
+	/**
+	 * Validate that a source file is inside approved WordPress/plugin directories
+	 * and (when an active export list exists) listed in ebwp-files.ebwplist.
+	 *
+	 * @param string $file Candidate source file path.
+	 * @return bool
+	 */
+	public function is_allowed_source_file( $file ) {
+		if ( ! is_string( $file ) || '' === $file || false !== strpos( $file, "\0" ) ) {
+			return false;
+		}
+
+		$real_file = realpath( $file );
+		if ( false === $real_file || ! is_file( $real_file ) || ! is_readable( $real_file ) ) {
+			return false;
+		}
+
+		$normalized_real_file = wp_normalize_path( $real_file );
+
+		$candidate_bases = array();
+		if ( defined( 'WP_CONTENT_DIR' ) ) {
+			$candidate_bases[] = WP_CONTENT_DIR;
+		}
+		if ( defined( 'WP_PLUGIN_DIR' ) ) {
+			$candidate_bases[] = WP_PLUGIN_DIR;
+		}
+		if ( function_exists( 'get_theme_root' ) ) {
+			$candidate_bases[] = get_theme_root();
+		}
+		if ( function_exists( 'everest_backup_get_uploads_dir' ) ) {
+			$candidate_bases[] = everest_backup_get_uploads_dir();
+		}
+		if ( defined( 'EVEREST_BACKUP_TEMP_DIR_PATH' ) ) {
+			$candidate_bases[] = EVEREST_BACKUP_TEMP_DIR_PATH;
+		}
+
+		$in_allowed_base = false;
+		foreach ( $candidate_bases as $base ) {
+			if ( ! is_string( $base ) || '' === $base ) {
+				continue;
+			}
+			$real_base = realpath( $base );
+			if ( false === $real_base ) {
+				continue;
+			}
+			$normalized_base = trailingslashit( wp_normalize_path( $real_base ) );
+			if ( 0 === strpos( $normalized_real_file, $normalized_base ) ) {
+				$in_allowed_base = true;
+				break;
+			}
+		}
+
+		if ( ! $in_allowed_base ) {
+			return false;
+		}
+
+		if ( function_exists( 'everest_backup_current_request_storage_path' ) ) {
+			$listpath = everest_backup_current_request_storage_path( 'ebwp-files.ebwplist' );
+			if ( $listpath && file_exists( $listpath ) ) {
+				$mtime     = (int) @filemtime( $listpath ); // @phpcs:ignore
+				$cache_key = $listpath . ':' . $mtime;
+				if ( ! isset( $this->export_list_cache[ $cache_key ] ) ) {
+					$allowed_map = array();
+					$lines       = @file( $listpath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES ); // @phpcs:ignore
+					if ( is_array( $lines ) ) {
+						foreach ( $lines as $line ) {
+							$trimmed = trim( $line );
+							if ( '' === $trimmed ) {
+								continue;
+							}
+							$allowed_map[ wp_normalize_path( $trimmed ) ] = true;
+							$real_entry = realpath( $trimmed );
+							if ( false !== $real_entry ) {
+								$allowed_map[ wp_normalize_path( $real_entry ) ] = true;
+							}
+						}
+					}
+					$this->export_list_cache = array( $cache_key => $allowed_map );
+				}
+
+				$normalized_input = wp_normalize_path( trim( $file ) );
+				$allowed_map      = $this->export_list_cache[ $cache_key ];
+				if ( empty( $allowed_map[ $normalized_input ] ) && empty( $allowed_map[ $normalized_real_file ] ) ) {
+					return false;
+				}
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * Add files to backup.
 	 *
 	 * @param string $file Current file name to be copied.
@@ -138,11 +236,11 @@ class Archiver_V2 {
 
 		$timestart = time();
 
-		$file = wp_normalize_path( $file );
-
-		if ( ! is_file( $file ) || ! is_readable( $file ) ) {
+		if ( ! $this->is_allowed_source_file( $file ) ) {
 			return false;
 		}
+
+		$file = wp_normalize_path( $file );
 
 		$path = $this->get_entryname( $file );
 

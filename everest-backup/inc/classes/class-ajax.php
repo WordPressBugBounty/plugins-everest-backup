@@ -96,11 +96,20 @@ class Ajax {
 		$is_admin = current_user_can( 'manage_options' ) && wp_verify_nonce( $_GET['everest_backup_ajax_nonce'] ?? '', 'everest_backup_ajax_nonce' );
 
 		// If user was logged out (e.g. database restore just completed), allow reading progress
-		// ONLY if an active restore process is in-process or marked done.
+		// ONLY if an active restore process is in-process or marked done (never expose backup locks/URLs).
 		$can_access = $is_admin;
 		if ( ! $can_access ) {
-			$procstat = Logs::get_proc_stat();
-			if ( ! empty( $procstat['status'] ) && in_array( $procstat['status'], array( 'in-process', 'done' ), true ) ) {
+			$procstat        = Logs::get_proc_stat();
+			$proc_lock       = class_exists( __NAMESPACE__ . '\\Proc_Lock' ) ? Proc_Lock::get() : array();
+			$is_backup_lock  = ! empty( $proc_lock['type'] ) && in_array( $proc_lock['type'], array( 'backup', 'schedule_backup', 'schedule_increment' ), true );
+			$has_backup_urls = ! empty( $procstat['zipurl'] ) || ! empty( $procstat['data']['result']['zipurl'] );
+
+			if (
+				! empty( $procstat['status'] )
+				&& in_array( $procstat['status'], array( 'in-process', 'done' ), true )
+				&& ! $is_backup_lock
+				&& ! $has_backup_urls
+			) {
 				$can_access = true;
 			}
 		}
@@ -112,6 +121,13 @@ class Ajax {
 		}
 
 		$logs = Logs::get_proc_stat();
+
+		if ( ! $is_admin && is_array( $logs ) ) {
+			unset( $logs['zipurl'], $logs['migration_url'] );
+			if ( isset( $logs['data']['result'] ) && is_array( $logs['data']['result'] ) ) {
+				unset( $logs['data']['result']['zipurl'], $logs['data']['result']['migration_url'] );
+			}
+		}
 
 		// Clean up process status on shutdown ONLY after the final "done" response is sent to the client.
 		if ( ! empty( $logs['status'] ) && 'done' === $logs['status'] ) {

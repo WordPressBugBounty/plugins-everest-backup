@@ -124,7 +124,7 @@ class Import_Database extends Database {
 					$query = $this->rename_table_names( $query, $this->exported_tables );
 					$query = $this->replace_users_login_related_metas( $query );
 
-					$query = $this->repair_serialized_values_in_query( strtr( $query, $this->find_replace ) );
+					$query = $this->apply_find_replace_to_insert_query( $query, $this->find_replace );
 				}
 
 				$imported = $this->query( $query );
@@ -140,7 +140,7 @@ class Import_Database extends Database {
 				$tmp = $this->rename_table_names( $sql_line, $this->exported_tables );
 				$tmp = $this->replace_users_login_related_metas( $tmp );
 
-				$imported = $this->query( $this->fix_str_length( strtr( $tmp, $this->find_replace ) ) );
+				$imported = $this->query( $this->apply_find_replace_to_insert_query( $tmp, $this->find_replace ) );
 
 				$queries = array();
 				$tmp     = '';
@@ -251,7 +251,7 @@ class Import_Database extends Database {
 
 					Logs::save_to_activity_log( "Importing table: $table_name [ Query Size: $strlen ]", false, true );
 
-					$imported = $this->query( $this->fix_str_length( strtr( $tmp, $this->find_replace ) ) );
+					$imported = $this->query( $this->apply_find_replace_to_insert_query( $tmp, $this->find_replace ) );
 
 					$errmsg = $this->error_msg();
 

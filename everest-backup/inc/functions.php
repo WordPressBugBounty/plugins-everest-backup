@@ -691,6 +691,12 @@ if ( ! function_exists( 'everest_backup_compress_init' ) ) {
 			if ( 'database' === $res['next'] ) {
 				everest_backup_export_wp_database();
 				$res['next'] = 'plugins';
+				Logs::set_proc_stat(
+					array(
+						'status' => 'in-process',
+						'next'   => 'plugins',
+					)
+				);
 			}
 			$_args['params'] = $res;
 			return everest_backup_compress_init( $_args );
@@ -2196,10 +2202,19 @@ function everest_backup_get_ajax_response( $action, $skip_auth_check = false ) {
 			everest_backup_send_error( $message );
 		}
 
-		if ( ! current_user_can( 'manage_options' ) && ! get_transient( 'everest_backup_doing_scheduled_backup' ) ) {
-			$message = __( 'Permission denied.', 'everest-backup' );
-			Logs::error( $message );
-			everest_backup_send_error( $message );
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$submitted_nonce = ! empty( $_REQUEST['everest_backup_ajax_nonce'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['everest_backup_ajax_nonce'] ) ) : '';
+			$stored_nonce    = get_option( 'everest_backup_ajax_manual_nonce' );
+			$is_manual_cron  = get_transient( 'everest_backup_doing_scheduled_backup' )
+				&& 60 === strlen( $submitted_nonce )
+				&& ! empty( $stored_nonce )
+				&& password_verify( $stored_nonce, $submitted_nonce );
+
+			if ( ! $is_manual_cron ) {
+				$message = __( 'Permission denied.', 'everest-backup' );
+				Logs::error( $message );
+				everest_backup_send_error( $message );
+			}
 		}
 	}
 
