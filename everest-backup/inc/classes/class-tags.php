@@ -171,7 +171,7 @@ class Tags extends Backup_Directory {
 			foreach ( $excludes as $exclude ) {
 				$type = $exclude['type'];
 
-				if ( in_array( $type, $excluded_tags, true ) ) {
+				if ( is_array( $excluded_tags ) && in_array( $type, $excluded_tags, true ) ) {
 					continue;
 				}
 

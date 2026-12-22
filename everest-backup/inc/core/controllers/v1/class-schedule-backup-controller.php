@@ -104,7 +104,7 @@ class Schedule_Backup_Controller extends Base {
 			return true;
 		}
 
-		return current_user_can( 'manage_options' )
+		return everest_backup_current_user_can_manage()
 			&& (bool) wp_verify_nonce(
 				sanitize_text_field( wp_unslash( (string) $request->get_param( 'everest_backup_ajax_nonce' ) ) ),
 				'everest_backup_ajax_nonce'

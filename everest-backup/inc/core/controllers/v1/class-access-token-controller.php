@@ -45,7 +45,14 @@ class Access_Token_Controller extends Base {
 	 * @param \WP_REST_Request $request Request.
 	 */
 	public function create_item_permissions_check( $request ) {
-		return current_user_can( 'manage_options' );
+		if ( ! everest_backup_current_user_can_manage() ) {
+			return $this->error(
+				__( 'Unauthorized access. You do not have permission to generate an access token.', 'everest-backup' ),
+				403
+			);
+		}
+
+		return true;
 	}
 
 	/**

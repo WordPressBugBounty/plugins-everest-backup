@@ -6,7 +6,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16 03:52+0000\n"
+"POT-Creation-Date: 2026-12-21 02:58+0000\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-KeywordsList: __;_e;_ex:1,2c;_n:1,2;_n_noop:1,2;_nx:1,2,4c;_nx_noop:1,2,3c;_x:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -155,7 +155,7 @@ msgstr ""
 msgid "Backup"
 msgstr ""
 
-#: ../inc/functions.php:1797, ../inc/views/restore.php:255, ../inc/views/restore.php:210, ../inc/modules/history/class-history-table.php:528, ../inc/modules/history/class-history-table.php:520, ../inc/modules/history/class-history-table.php:512
+#: ../inc/functions.php:1797, ../inc/views/restore.php:255, ../inc/views/restore.php:210, ../inc/modules/history/class-history-table.php:549, ../inc/modules/history/class-history-table.php:541, ../inc/modules/history/class-history-table.php:533
 msgid "Rollback"
 msgstr ""
 
@@ -217,7 +217,7 @@ msgstr ""
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: ../inc/classes/class-admin-menu.php:72, ../inc/classes/class-everest-backup.php:661
+#: ../inc/classes/class-admin-menu.php:72, ../inc/classes/class-ajax.php:736, ../inc/classes/class-everest-backup.php:661
 msgid "Security check failed."
 msgstr ""
 
@@ -293,55 +293,67 @@ msgstr ""
 msgid "UPGRADE TO PRO"
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:435
+#: ../inc/classes/class-ajax.php:438
 msgid "Clone failed because package download url is missing."
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:440
+#: ../inc/classes/class-ajax.php:443
 msgid "Downloading the file from the host site."
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:448
+#: ../inc/classes/class-ajax.php:451
 msgid "Failed to download the file from the host site."
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:453
+#: ../inc/classes/class-ajax.php:456
 msgid "File downloaded successfully."
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:469, ../inc/classes/class-ajax.php:515, ../inc/classes/class-ajax.php:557, ../inc/classes/class-ajax.php:603
+#: ../inc/classes/class-ajax.php:472, ../inc/classes/class-ajax.php:518, ../inc/classes/class-ajax.php:560, ../inc/classes/class-ajax.php:606
 msgid "Current user does not have permission to upload files."
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:485, ../inc/classes/class-ajax.php:479
+#: ../inc/classes/class-ajax.php:488, ../inc/classes/class-ajax.php:482
 msgid "The current uploaded file seems to be tampered with."
 msgstr ""
 
 #. translators: %s is the restore start time.
-#: ../inc/classes/class-ajax.php:626
+#: ../inc/classes/class-ajax.php:629
 msgid "Restore started at: %s"
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:633
+#: ../inc/classes/class-ajax.php:636
 msgid "Extracting package"
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:655
+#: ../inc/classes/class-ajax.php:658
 msgid "Cleaning remaining extracted files"
 msgstr ""
 
 #. translators: %s is the restore completed time.
-#: ../inc/classes/class-ajax.php:663
+#: ../inc/classes/class-ajax.php:666
 msgid "Restore completed at: %s"
 msgstr ""
 
 #. translators: %s is the total restore time.
-#: ../inc/classes/class-ajax.php:666
+#: ../inc/classes/class-ajax.php:669
 msgid "Total time: %s"
 msgstr ""
 
-#: ../inc/classes/class-ajax.php:668, ../inc/core/import/class-wrapup.php:321
+#: ../inc/classes/class-ajax.php:671, ../inc/core/import/class-wrapup.php:321
 msgid "Restore completed."
+msgstr ""
+
+#: ../inc/classes/class-ajax.php:731
+msgid "You do not have permission to download this file."
+msgstr ""
+
+#: ../inc/classes/class-ajax.php:741
+msgid "Invalid file name."
+msgstr ""
+
+#: ../inc/classes/class-ajax.php:754
+msgid "Backup file not found."
 msgstr ""
 
 #. translators: %s is unreadable file basename.
@@ -1483,7 +1495,7 @@ msgstr ""
 msgid "Tags ( %s )"
 msgstr ""
 
-#: ../inc/modules/history/class-history-table.php:162, ../inc/modules/history/class-history-table.php:529, ../inc/modules/history/class-history-table.php:590, ../inc/modules/logs/class-logs-table.php:129
+#: ../inc/modules/history/class-history-table.php:162, ../inc/modules/history/class-history-table.php:550, ../inc/modules/history/class-history-table.php:615, ../inc/modules/logs/class-logs-table.php:129
 msgid "Remove"
 msgstr ""
 
@@ -1503,28 +1515,28 @@ msgstr ""
 msgid "Change?"
 msgstr ""
 
-#: ../inc/modules/history/class-history-table.php:525
+#: ../inc/modules/history/class-history-table.php:546, ../inc/modules/history/class-history-table.php:557
 msgid "Download"
 msgstr ""
 
-#: ../inc/modules/history/class-history-table.php:565, ../inc/views/migration-clone/migration.php:60
+#: ../inc/modules/history/class-history-table.php:590, ../inc/views/migration-clone/migration.php:60
 msgid "Migration Key"
 msgstr ""
 
-#: ../inc/modules/history/class-history-table.php:589
+#: ../inc/modules/history/class-history-table.php:614
 msgid "Backup file corrupted/incomplete"
 msgstr ""
 
-#: ../inc/modules/history/class-history-table.php:620, ../inc/views/backup/manual-backup.php:62, ../inc/views/backup/schedule-backup.php:330, ../inc/views/settings/general.php:62
+#: ../inc/modules/history/class-history-table.php:645, ../inc/views/backup/manual-backup.php:62, ../inc/views/backup/schedule-backup.php:330, ../inc/views/settings/general.php:62
 msgid "Included"
 msgstr ""
 
-#: ../inc/modules/history/class-history-table.php:623, ../inc/views/settings/general.php:63
+#: ../inc/modules/history/class-history-table.php:648, ../inc/views/settings/general.php:63
 msgid "Excluded"
 msgstr ""
 
 #. translators: %s is the human time difference result.
-#: ../inc/modules/history/class-history-table.php:674
+#: ../inc/modules/history/class-history-table.php:699
 msgid "%s ago"
 msgstr ""
 
@@ -2162,6 +2174,10 @@ msgstr ""
 msgid "Remind Later"
 msgstr ""
 
-#: ../inc/core/controllers/v1/class-access-token-controller.php:60
+#: ../inc/core/controllers/v1/class-access-token-controller.php:50
+msgid "Unauthorized access. You do not have permission to generate an access token."
+msgstr ""
+
+#: ../inc/core/controllers/v1/class-access-token-controller.php:67
 msgid "Action cannot be empty. Please provide a valid \"action\" to generate access token."
 msgstr ""

@@ -3537,3 +3537,22 @@ if ( ! function_exists( 'everest_backup_check_file_complete' ) ) {
 		return false;
 	}
 }
+
+if ( ! function_exists( 'everest_backup_current_user_can_manage' ) ) {
+	/**
+	 * Check whether the current user is authorized to manage Everest Backup.
+	 *
+	 * On WordPress Multisite, backups export the entire shared network database,
+	 * so only Super Admins (manage_network_options) are permitted.
+	 *
+	 * @return bool
+	 */
+	function everest_backup_current_user_can_manage() {
+		if ( is_multisite() ) {
+			$is_super = function_exists( 'is_super_admin' ) ? is_super_admin() : true;
+			return $is_super && current_user_can( 'manage_network_options' );
+		}
+
+		return current_user_can( 'manage_options' );
+	}
+}

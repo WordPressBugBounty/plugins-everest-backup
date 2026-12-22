@@ -79,6 +79,9 @@ class Ajax {
 
 		// Staging site creation (admin only).
 		add_action( 'wp_ajax_everest_backup_create_new_staging', array( $this, 'create_new_staging' ) );
+
+		// Authenticated backup file download handler (admin / network admin only).
+		add_action( 'wp_ajax_everest_backup_download_file', array( $this, 'download_file' ) );
 	}
 
 	/**
@@ -716,6 +719,51 @@ class Ajax {
 		// Activation failed.
 		http_response_code( 500 );
 		wp_send_json_error();
+	}
+
+	/**
+	 * Stream a local backup file to an authorized administrator.
+	 *
+	 * @return void
+	 */
+	public function download_file() {
+		if ( ! everest_backup_current_user_can_manage() ) {
+			wp_die( esc_html__( 'You do not have permission to download this file.', 'everest-backup' ), 403 );
+		}
+
+		$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+		if ( ! wp_verify_nonce( $nonce, 'everest_backup_download_file' ) ) {
+			wp_die( esc_html__( 'Security check failed.', 'everest-backup' ), 403 );
+		}
+
+		$file = isset( $_GET['file'] ) ? sanitize_file_name( wp_unslash( $_GET['file'] ) ) : '';
+		if ( '' === $file ) {
+			wp_die( esc_html__( 'Invalid file name.', 'everest-backup' ), 400 );
+		}
+
+		$backup_dir = realpath( EVEREST_BACKUP_BACKUP_DIR_PATH );
+		$filepath   = $backup_dir ? realpath( $backup_dir . DIRECTORY_SEPARATOR . $file ) : false;
+
+		if (
+			! $backup_dir
+			|| ! $filepath
+			|| 0 !== strpos( $filepath, $backup_dir . DIRECTORY_SEPARATOR )
+			|| ! is_file( $filepath )
+			|| 'ebwp' !== strtolower( (string) pathinfo( $filepath, PATHINFO_EXTENSION ) )
+		) {
+			wp_die( esc_html__( 'Backup file not found.', 'everest-backup' ), 404 );
+		}
+
+		if ( ob_get_level() ) {
+			ob_end_clean();
+		}
+
+		nocache_headers();
+		header( 'Content-Type: application/octet-stream' );
+		header( 'Content-Disposition: attachment; filename="' . basename( $filepath ) . '"' );
+		header( 'Content-Length: ' . filesize( $filepath ) );
+		readfile( $filepath ); // @phpcs:ignore
+		exit;
 	}
 }
 

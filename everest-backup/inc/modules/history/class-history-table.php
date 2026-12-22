@@ -112,7 +112,7 @@ class History_Table extends \WP_List_Table {
 
 		$tags_display_type = $this->get_tags_display_type();
 
-		$html = sprintf( '<a href="%1$s">%2$s</a>', add_query_arg( 'tags', ( 'included' === $tags_display_type ? 'excluded' : 'included' ) ), esc_html( ucfirst( $tags_display_type ) ) );
+		$html = sprintf( '<a href="%1$s">%2$s</a>', esc_url( add_query_arg( 'tags', ( 'included' === $tags_display_type ? 'excluded' : 'included' ) ) ), esc_html( ucfirst( $tags_display_type ) ) );
 
 		$columns = array(
 			'cb'       => '<input type="checkbox" />',
@@ -497,6 +497,27 @@ class History_Table extends \WP_List_Table {
 	}
 
 	/**
+	 * Returns authenticated download link for local server backup files.
+	 *
+	 * @param array $item Items passed for the table columns.
+	 * @return string
+	 */
+	protected function get_download_link( $item ) {
+		$file = ! empty( $item['filename'] ) ? $item['filename'] : '';
+
+		return wp_nonce_url(
+			add_query_arg(
+				array(
+					'action' => 'everest_backup_download_file',
+					'file'   => rawurlencode( $file ),
+				),
+				admin_url( 'admin-ajax.php' )
+			),
+			'everest_backup_download_file'
+		);
+	}
+
+	/**
 	 * Returns array of row actions for packages.
 	 *
 	 * @param array $item Items passed for the table columns.
@@ -531,6 +552,10 @@ class History_Table extends \WP_List_Table {
 		}
 
 		$selected_cloud = $this->get_selected_cloud();
+
+		if ( isset( $row_actions['ebwp-download'] ) && ( 'server' === $selected_cloud ) ) {
+			$row_actions['ebwp-download'] = sprintf( '<a href="%1$s" class="button button-success" download>%2$s</a>', esc_url( $this->get_download_link( $item ) ), esc_html__( 'Download', 'everest-backup' ) );
+		}
 
 		if ( $this->is_history_page() && ( 'server' === $selected_cloud ) ) {
 			$available_clouds = apply_filters( 'everest_backup_available_clouds', array() );

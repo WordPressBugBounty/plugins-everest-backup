@@ -74,7 +74,7 @@ class Base extends \WP_REST_Controller {
 	 */
 	protected function permission_checks_alias( $request ) {
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! everest_backup_current_user_can_manage() ) {
 			return $this->error(
 				__( 'Unauthorized access. You must be logged in or use WordPress application password for authorization.', 'everest-backup' ),
 				401
